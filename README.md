@@ -14,3 +14,9 @@
 <p align="center">
 <img title="Key Expansion" alt="Alt text" src="images/key_exp.png" width="100%" height="100%">
 </p>
+
+## AES_CORE0-128:Top
+
+<p align="center">
+<img title="Key Expansion" alt="Alt text" src="images/arquitetura.png" width="100%" height="100%">
+</p>
