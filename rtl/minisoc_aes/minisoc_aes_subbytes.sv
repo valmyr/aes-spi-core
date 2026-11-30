@@ -1,4 +1,4 @@
-module subbytes(
+module sub_bytes(
     input  logic clock,
     input  logic nreset,
     input  logic [7:0] input_data[0:3][0:3],

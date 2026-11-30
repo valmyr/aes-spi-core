@@ -16,7 +16,8 @@ module aes_control_unit(
     output  logic mixcolumns_ena,
     output  logic shift_rows_ena,
     output  logic addroundkey_ena,
-    output logic [3:0]round_count
+    input   logic mixcolumns_done,
+    output  logic [3:0]round_count
 );
 
 
@@ -24,8 +25,9 @@ module aes_control_unit(
 typedef enum logic [2:0] {
     IDLE,
     ROUNDKEY,
-    SHIFTROWS,
     SUBBYTES,
+    SHIFTROWS,
+    MIX_COLUMNS,
     KEY_EXPANSION,
     DONE
 } state_t;
@@ -60,7 +62,7 @@ always_comb case(current)
         round_count_next = round_count;
     end
     ROUNDKEY:begin
-        next =  SHIFTROWS;
+        next =  SUBBYTES;
         aes_core_ready_o = 0;
         aes_core_rvalid_o = 0;
         addroundkey_ena = 1;
@@ -72,8 +74,22 @@ always_comb case(current)
         aes_key_exp_valid_i = 0;
         round_count_next = round_count;
     end
+    SUBBYTES:begin
+        next = subbytes_rvalid_o ?  SHIFTROWS:SUBBYTES ;
+        aes_core_ready_o = 0;
+        aes_core_rvalid_o = 0;
+        addroundkey_ena = 0;
+        shift_rows_ena = 0;
+        mixcolumns_ena = 0;
+        subbytes_valid_i = 1;
+        subbytes_rready_i = 0;
+        aes_key_exp_rready_i = 0;
+        aes_key_exp_valid_i = 0;
+        round_count_next = round_count;
+        
+    end
     SHIFTROWS:begin
-        next =  subbytes_ready_o ? SUBBYTES :SHIFTROWS;
+        next =   MIX_COLUMNS;
         aes_core_ready_o = 0;
         aes_core_rvalid_o = 0;
         addroundkey_ena = 0;
@@ -85,14 +101,14 @@ always_comb case(current)
         aes_key_exp_valid_i = 0;      
         round_count_next = round_count;
     end
-    SUBBYTES:begin
-        next = subbytes_rvalid_o ? KEY_EXPANSION:SUBBYTES ;
+    MIX_COLUMNS:begin
+        next = mixcolumns_done ? KEY_EXPANSION: MIX_COLUMNS;
         aes_core_ready_o = 0;
         aes_core_rvalid_o = 0;
         addroundkey_ena = 0;
         shift_rows_ena = 0;
-        mixcolumns_ena = 0;
-        subbytes_valid_i = 1;
+        mixcolumns_ena = 1;
+        subbytes_valid_i = 0;
         subbytes_rready_i = 0;
         aes_key_exp_rready_i = 0;
         aes_key_exp_valid_i = 0;

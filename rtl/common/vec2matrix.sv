@@ -9,7 +9,7 @@ generate
     for(i =0;i < MATRIX_LEN; i++)
         for(j =0;j < MATRIX_LEN; j++)
         //    print(i,j,"->",(i*4+j)*8+7,(i*4+j)*8)
-            assign data_out[i][j] = data_in[(i*MATRIX_LEN+j)*8+7:(i*MATRIX_LEN+j)*8];
+            assign data_out[MATRIX_LEN -1 -i][MATRIX_LEN -1 -j] = data_in[(i*MATRIX_LEN+j)*8+7:(i*MATRIX_LEN+j)*8];
         /*
             assign uut_subbytes_input_data[0][0]= data_input[07:00];
             assign uut_subbytes_input_data[0][1]= data_input[15:08];

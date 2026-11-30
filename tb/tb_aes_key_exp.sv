@@ -30,7 +30,7 @@ logic          ut_aes_key_exp_rvalid_o[11];
 logic          ut_aes_key_exp_rready_i[11];
 
 assign ut_aes_key_exp_iteration_next[0] = 0;
-assign ut_aes_key_exp_key_current[0] = 128'h000102030405060708090a0b0c0d0e0f;
+assign ut_aes_key_exp_key_current[0] = key;
 assign ut_aes_key_exp_valid_i[0] = 1 ;
 assign ut_aes_key_exp_rvalid_o[0] =1;
 assign ut_aes_key_exp_key_next[0] = 0;
@@ -83,8 +83,8 @@ end
 //assign ut_aes_key_exp_key_current = key;
 //assign ut_aes_key_exp_iteration_current = 0;
 assign data=128'h00112233445566778899aabbccddeeff;
+//assign key =128'h000102030405060708090a0b0c0d0e0f;
 assign key =128'h000102030405060708090a0b0c0d0e0f;
-//assign key =128'h2b7e151628aed2a6abf7158809cf4f3c;
 //
 
 

@@ -1,4 +1,4 @@
-module shiftrows#(
+module shift_rows#(
     parameter MATRIX_LEN=4
 )(
     input  logic       clock,
@@ -15,7 +15,7 @@ generate
     for(i =0; i < MATRIX_LEN; i++)begin
         for(j=0; j < MATRIX_LEN; j++)begin
             //(i+j)%MATRIZ_LEN é desenrolado na etapa de compilação
-            assign comb_data[(i+j)%MATRIX_LEN][MATRIX_LEN-1-i] = input_data[j][MATRIX_LEN-1-i];
+            assign comb_data[j][i] = input_data[(i+j)%MATRIX_LEN][i];
            // assign output_data[i][j] = temp_data[i][j];
         end
     end

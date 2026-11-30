@@ -1,4 +1,4 @@
-module addroundkey(
+module add_round_key(
     input  logic clock,
     input  logic nreset,
     input  logic [127:0]data_in,

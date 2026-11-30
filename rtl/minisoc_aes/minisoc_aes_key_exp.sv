@@ -39,9 +39,9 @@ state_t current, next;
 
 logic [3:0]counter_word;
 logic [3:0]next_counter_word;
-logic [31:0] subword, word_w3_old,word_w_i_old,word_w_i_new;
+logic [31:0] subword,rotword, word_w3_old,word_w_i_old,word_w_i_new;
 assign rcon_rounds_rom = {
-    32'h01000000,32'h02000000,32'h04000000,32'h08000000,32'h10000000,32'h20000000,32'h40000000,32'h80000000,32'h1b000000,32'h36000000
+    32'h01,32'h02,32'h04,32'h08,32'h10,32'h20,32'h40,32'h80,32'h1b,32'h36
 };
 always_ff@(posedge clock, negedge nreset)begin
     if(!nreset)begin
@@ -50,23 +50,28 @@ always_ff@(posedge clock, negedge nreset)begin
         counter_word <=0;
         new_key_matrix <= {default:0};
         iteration_next <=0;
+        rotword <= 0;
     end else begin
         current <= next;
         counter_word <= (counter_word ==2) ? 0 : next_counter_word;
         case(current)
             ROTWORD:begin
             // deslocamento com composição de xor's
-                {<<8{new_key_matrix[3]}} <= {subword[23:0],subword[31:24]} ^ rcon_round ^ word_w3_old; 
+                {<<8{new_key_matrix[0]}} <= {subword[7:0],subword[31:8]} ^ rcon_round ^ word_w3_old; 
+              //  rotword <= {subword[23:0],subword[31:24]};
+                rotword <= {subword[7:0],subword[31:8]};
+
+                
             end
             NEXT_WORD:begin
-                {<<8{new_key_matrix[3-(counter_word+1)]}} <= word_w_i_old ^ word_w_i_new;
+                {<<8{new_key_matrix[(counter_word+1)]}} <= word_w_i_old ^ word_w_i_new;
             end
             DONE:begin
                 iteration_next <= iteration_current +1;
             end
             SUBWORD:begin
                 //subword <= {ut_subbytes_output_data[0][3],ut_subbytes_output_data[0][2],ut_subbytes_output_data[0][1],ut_subbytes_output_data[0][0]};
-                subword<= {<<8{ut_subbytes_output_data[0]}};
+                subword<= {<<8{ut_subbytes_output_data[3]}};
             end
         endcase
     end
@@ -158,9 +163,10 @@ matrix2vec #(.MATRIX_LEN(4))matrix2vec_flatten1(
 assign ut_subbytes_input_data = old_key_matrix;
 assign ut_subbytes_clock = clock;
 assign ut_subbytes_nreset = nreset;
-assign word_w3_old = {<<8{ut_subbytes_input_data[3]}} ;
-assign word_w_i_old = {<<8{ut_subbytes_input_data[3-counter_word-1]}} ;
-assign word_w_i_new = {<<8{new_key_matrix[3-counter_word]}} ;
+assign word_w3_old = {<<8{ut_subbytes_input_data[0]}} ;
+
+assign word_w_i_old = {<<8{ut_subbytes_input_data[counter_word+1]}} ;
+assign word_w_i_new = {<<8{new_key_matrix[counter_word]}} ;
 always_comb rcon_round = rcon_rounds_rom[iteration_current];
 
 

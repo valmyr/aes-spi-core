@@ -1,4 +1,4 @@
-module mixcolumns#(parameter STAGES_XTIMES_SERIAL = 2, STAGES_XTIMES_PARALLEL = 4)(
+module mix_columns#(parameter STAGES_XTIMES_SERIAL = 2, STAGES_XTIMES_PARALLEL = 4)(
     input  logic        clock,
     input  logic        nreset,
     input  logic        ena,
@@ -30,7 +30,7 @@ generate
                 .fg_output_data(fg_output_data_intern[i])
             );
         for(j = 0; j < 4; j++)begin
-            assign gf_input_data_transposed[i][j] = gf_input_data[j][i];
+            assign gf_input_data_transposed[i][j] = gf_input_data[i][j];
         end
     end
 endgenerate
