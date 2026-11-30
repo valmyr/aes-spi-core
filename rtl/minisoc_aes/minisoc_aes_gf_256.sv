@@ -4,7 +4,8 @@ module gf_256#(parameter STAGES_XTIMES_SERIAL = 2, STAGES_XTIMES_PARALLEL = 4)(
     input  logic        ena,
     input  logic [7:0]  gf_input_data [STAGES_XTIMES_PARALLEL-1:0],
     input  logic [7:0]  op_input_data [STAGES_XTIMES_PARALLEL-1:0], 
-    output logic [7:0]  fg_output_data
+    output logic [7:0]  fg_output_data,
+    input logic clean
 );
 logic [7:0] xtimes_matrix_data[STAGES_XTIMES_PARALLEL-1:0][STAGES_XTIMES_SERIAL-1:0];
 logic [7:0] and_xtimes_expand_bits[STAGES_XTIMES_PARALLEL-1:0][STAGES_XTIMES_SERIAL-1:0];
@@ -23,18 +24,19 @@ logic [7:0] fg_intern_data2[STAGES_XTIMES_PARALLEL-1:0];
                     .nreset(nreset),
                     .x_data(xtimes_matrix_data[i][j-1]),
                     .y_data(xtimes_matrix_data[i][j]),
-                    .ena   (ena   )
+                    .ena   (ena   ),
+                    .clean(clean)
                 );
             end 
 
             for(j = 0; j < STAGES_XTIMES_SERIAL; j++)begin: g_term
-                assign and_xtimes_expand_bits[i][j] = {(8){op_input_data[i][j]}} & xtimes_matrix_data[i][j];
+                assign and_xtimes_expand_bits[i][j] =clean ? 0 : {(8){op_input_data[i][j]}} & xtimes_matrix_data[i][j];
             end
 
 
 
             for(j = 1; j < STAGES_XTIMES_SERIAL ; j++)begin: g_acc
-                assign xor_xtimes_expand_bits[i][j] = xor_xtimes_expand_bits[i][j-1] ^ and_xtimes_expand_bits[i][j];
+                assign xor_xtimes_expand_bits[i][j] = clean ? 0 : xor_xtimes_expand_bits[i][j-1] ^ and_xtimes_expand_bits[i][j];
             end
 
             assign xor_xtimes_expand_bits[i][0] = and_xtimes_expand_bits[i][0];

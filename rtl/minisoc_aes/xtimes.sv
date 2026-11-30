@@ -23,7 +23,8 @@ module xtimes(
     input  logic       nreset,
     input  logic [7:0] x_data,
     output logic [7:0] y_data,
-    input  logic       ena
+    input  logic       ena, 
+    input  logic       clean
 );
     logic [7:0]y_s0;
     logic [7:0]y_s1;
@@ -34,8 +35,8 @@ module xtimes(
             y_s1 <=0;
         end else begin
             if(ena)begin
-                y_s0 <= x_data;
-                y_s1 <= (x_data << 1);
+                y_s0 <= clean ? 0 : x_data;
+                y_s1 <= clean ? 0 :(x_data << 1);
             end
         end
     end

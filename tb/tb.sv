@@ -46,7 +46,7 @@ initial begin
 	nreset=1;
 
 
-	#(500);
+	#(10000);
     $fsdbDumpoff;
     $finish;
 
@@ -55,5 +55,6 @@ assign tb_aes_core_data_input=128'h00112233445566778899aabbccddeeff;
 assign tb_aes_core_key_input =128'h000102030405060708090a0b0c0d0e0f;
 assign tb_aes_core_valid_i =1;
 always #1 clock = ~clock;
+assign tb_aes_core_rready_i= 0;
 
 endmodule
