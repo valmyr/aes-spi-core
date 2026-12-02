@@ -1,0 +1,23 @@
+Warning: Design 'aes_core' has '1' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : aes_core
+Version: X-2025.06-SP2
+Date   : Tue Dec  1 19:42:38 2026
+****************************************
+
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   n1006                        8.00           8.61          -0.61  (VIOLATED)
+   ut_mixcolumns/n780          16.00          16.31          -0.31  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      2                  -0.93  
+
+1

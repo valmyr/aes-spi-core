@@ -1,0 +1,68 @@
+Warning: Design 'aes_core' has '1' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : aes_core
+Version: X-2025.06-SP2
+Date   : Tue Dec  1 19:42:38 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: ut_subbytes/rows_reg[1]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: ut_subbytes/output_data_reg[1][1][2]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  aes_core           35000                 saed32rvt_tt1p05v25c
+  sub_bytes          8000                  saed32rvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  ut_subbytes/rows_reg[1]/CLK (DFFARX2_RVT)               0.00 #     0.00 r
+  ut_subbytes/rows_reg[1]/QN (DFFARX2_RVT)                0.08       0.08 r
+  ut_subbytes/U20/Y (NBUFFX4_RVT)                         0.07       0.15 r
+  ut_subbytes/U344/Y (MUX41X1_RVT)                        0.23       0.38 r
+  ut_subbytes/U345/Y (INVX1_RVT)                          0.09       0.47 f
+  ut_subbytes/U43/Y (OR2X2_RVT)                           0.09       0.56 f
+  ut_subbytes/U351/Y (INVX1_RVT)                          0.07       0.63 r
+  ut_subbytes/U143/Y (NAND2X0_RVT)                        0.09       0.72 f
+  ut_subbytes/U355/Y (OA21X1_RVT)                         0.07       0.79 f
+  ut_subbytes/U359/Y (OA22X1_RVT)                         0.06       0.85 f
+  ut_subbytes/U360/Y (OA221X1_RVT)                        0.05       0.90 f
+  ut_subbytes/U361/Y (OA221X1_RVT)                        0.05       0.95 f
+  ut_subbytes/U376/Y (NAND4X0_RVT)                        0.04       0.99 r
+  ut_subbytes/U24/Y (AOI22X1_RVT)                         0.07       1.06 f
+  ut_subbytes/U23/Y (NAND2X0_RVT)                         0.03       1.09 r
+  ut_subbytes/U44/Y (OR2X2_RVT)                           0.05       1.14 r
+  ut_subbytes/U2107/Y (AO22X1_RVT)                        0.06       1.20 r
+  ut_subbytes/output_data_reg[1][1][2]/D (DFFARX1_RVT)
+                                                          0.01       1.22 r
+  data arrival time                                                  1.22
+
+  clock clock (rise edge)                                 1.25       1.25
+  clock network delay (ideal)                             0.00       1.25
+  ut_subbytes/output_data_reg[1][1][2]/CLK (DFFARX1_RVT)
+                                                          0.00       1.25 r
+  library setup time                                     -0.03       1.22
+  data required time                                                 1.22
+  --------------------------------------------------------------------------
+  data required time                                                 1.22
+  data arrival time                                                 -1.22
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1
