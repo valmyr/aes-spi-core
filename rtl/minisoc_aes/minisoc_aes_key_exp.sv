@@ -53,7 +53,7 @@ always_ff@(posedge clock, negedge nreset)begin
         rotword <= 0;
     end else begin
         current <= next;
-        counter_word <= (counter_word ==2) ? 0 : next_counter_word;
+        
         case(current)
             ROTWORD:begin
             // deslocamento com composição de xor's
@@ -74,6 +74,13 @@ always_ff@(posedge clock, negedge nreset)begin
                 subword<= {<<8{ut_subbytes_output_data[3]}};
             end
         endcase
+
+
+        if(current == NEXT_WORD)begin
+            counter_word <= (counter_word == 2) ? 0 : counter_word +1;
+        end else if(current == DONE) begin
+            counter_word <= 0;
+        end
     end
 end
 always_comb case(current)
@@ -124,7 +131,7 @@ always_comb case(current)
         default:begin
             ready_o = 1;
             rvalid_o = 0;
-            next = ready_o && valid_i ? SUBWORD: IDLE;
+            next = IDLE;
             ut_subbytes_valid_i =0;
             ut_subbytes_rready_i =0;
             next_counter_word = 0;

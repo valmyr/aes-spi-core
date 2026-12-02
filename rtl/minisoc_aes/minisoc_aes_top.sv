@@ -185,8 +185,8 @@ always_ff@(posedge clock, negedge nreset)begin
         ut_aes_key_exp_key_current <= 0;
         aes_core_data_output <= 0;
     end else begin
-        aes_core_data_output <= ut_addroundkey_data_out;
-        //aes_core_data_output <= (aes_core_rvalid_o && aes_core_rready_i) ? ut_addroundkey_data_out: aes_core_data_output;
+        //aes_core_data_output <= ut_addroundkey_data_out;
+        aes_core_data_output <= (aes_core_rvalid_o && aes_core_rready_i) ? ut_addroundkey_data_out: 0;
         if(ut_control_unit_shift_rows_ena)
             if((ut_control_unit_round_count == 0))
                 ut_aes_key_exp_key_current <=  ut_addroundkey_key;  
