@@ -20,3 +20,11 @@
 <p align="center">
 <img title="Key Expansion" alt="Alt text" src="images/arquitetura.png" width="100%" height="100%">
 </p>
+
+
+
+## AES_CORE0-128: Simulação a Nível de Porta Lógica 
+
+<p align="center">
+<img title="Simulação Gate Level" alt="Alt text" src="images/gate_level_simu.png" width="100%" height="100%">
+</p>
