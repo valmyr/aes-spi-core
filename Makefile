@@ -3,6 +3,8 @@ SIM_DIR=sim
 #Arquivos
 RTL_FILES=../list_file_dut.lst
 TB_FILES=../list_file_tb.lst
+RTL_FILES_IMPL=../syn/impl.v
+LIB_FILES=../lib/saed32nm.v
 #WAVE_CONFIG =
 #Top do testbench
 TOP=tb
@@ -21,7 +23,7 @@ syntax:init
 		 -sverilog			    \
 		 -kdb     			    \
 		 +lint=all			    \
-		 -timescale=1ns/1ps		\
+		 -timescale=1ns/1ns		\
 		 -f $(RTL_FILES)		\
 		 -f $(TB_FILES)		
 
@@ -31,16 +33,19 @@ syntax_pos_impl:
 		 -sverilog			    \
 		 -kdb     			    \
 		 +lint=all			    \
-		 -timescale=1ns/1ps		\
-		 ../$(PKG_FILES)	    \
-		 ../$(LIB_FILES)	    \
-		 ../$(RTL_FILES_IMPL)   \
-		 ../$(TB_FILES)
+		 -timescale=1ns/1ns		\
+		../syn/impl.v 			\
+		../lib/saed32nm.v		\
+		../tb/tb.sv				\
+
+#		 ../$(RTL_FILES_IMPL)   \
+#		 ../$(LIB_FILES)	    \
+#		 ../$(TB_FILES)
 
 synthesis:
 #sed -i '8s/.*/create_clock -name sys_clk -period $(CLK_PERIOD) [get_ports clk]/' constraints/vending.sdc
 #	cd sim && CLK_PERIOD=$(CLK_PERIOD) dc_shell -f ../synth/synth.tcl
-	cd sim && dc_shell -f ../synth/synth.tcl
+	cd sim && dc_shell -f ../syn/synth.tcl
 
 
 #Passo 2: Compilação/Elaboração
