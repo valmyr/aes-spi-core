@@ -2,22 +2,35 @@ module tb;
 logic clock,nreset;
 logic [127:0] data;
 logic [127:0] key;
+logic [127:0]expected_ciphertext;
 
+typedef enum logic [2:0] {
+    ACK_START,
+    START,
+    WAIT,
+    REQ_WAIT,
+    DONE
+}  state_t;
 
-logic [127:0] tb_aes_core_data_input;
-logic [127:0] tb_aes_core_key_input;
+state_t next, current;
+logic array_finish;
+localparam MAX_VECTOR = 128;
+logic [127:0] tb_aes_core_data_input[MAX_VECTOR-1:0];
+logic [127:0] tb_aes_core_key_input[MAX_VECTOR-1:0];
 logic [127:0] tb_aes_core_data_output;
 logic         tb_aes_core_valid_i;
 logic         tb_aes_core_ready_o ;
 logic         tb_aes_core_rvalid_o;
 logic         tb_aes_core_rready_i;
+logic [31:0] cnt,cnt_next;
 
+logic [31:0] i;
 aes_core uut_aes_core(
     .clock(clock),
     .nreset(nreset),
-    .aes_core_data_input(tb_aes_core_data_input),
-    .aes_core_key_input(tb_aes_core_key_input),
-    .aes_core_data_output(),
+    .aes_core_data_input(data),
+    .aes_core_key_input(key),
+    .aes_core_data_output(tb_aes_core_data_output),
     .aes_core_valid_i(tb_aes_core_valid_i),
     .aes_core_ready_o(tb_aes_core_ready_o),
     .aes_core_rvalid_o(tb_aes_core_rvalid_o),
@@ -26,11 +39,14 @@ aes_core uut_aes_core(
 
 
 
+logic [383:0] test_vectors [0:MAX_VECTOR-1];
 
 
 
+initial begin
+    $display("Executando tb");
+    $readmemh("../tb/aes_vectores.mem", test_vectors);
 
-initial begin 
 	// Basic: dump all signals from tb_top downward, all hierarchy
     $fsdbDumpfile("waves.fsdb");
     // Dump multi-dimensional arrays (memories, packed arrays)
@@ -40,21 +56,105 @@ initial begin
 
 	clock = 0;
 	nreset =1;
-	#1
+	#5ns
 	nreset = 0;
-	#1
+	#5ns
 	nreset=1;
 
 
-	#(10000);
-    $fsdbDumpoff;
-    $finish;
+	if(cnt == MAX_VECTOR-1) begin 
+        $finish;
+        $fsdbDumpoff;
+
+    end
 
 end
-assign tb_aes_core_data_input=128'h00112233445566778899aabbccddeeff;
-assign tb_aes_core_key_input =128'h000102030405060708090a0b0c0d0e0f;
-assign tb_aes_core_valid_i =1;
-always #1 clock = ~clock;
-assign tb_aes_core_rready_i= 0;
+
+logic tb_aes_core_rready_i_reg;
+
+
+
+always #10ns clock = ~clock;
+
+assign {key, data, expected_ciphertext} = test_vectors[cnt];
+assign array_finish = cnt == MAX_VECTOR;
+always_comb begin
+    case(current)
+        ACK_START:begin
+            next = tb_aes_core_ready_o?  START : ACK_START;
+            tb_aes_core_valid_i = 0;
+            tb_aes_core_rready_i = 0;
+            cnt_next = cnt;
+        end
+        START:begin
+            tb_aes_core_valid_i = 1;
+            tb_aes_core_rready_i = 0;
+            next = tb_aes_core_valid_i && tb_aes_core_ready_o?  WAIT : START;
+            cnt_next = cnt;
+        end
+        WAIT:begin
+            tb_aes_core_valid_i = 0;
+            cnt_next = cnt;
+
+            if((tb_aes_core_rvalid_o))begin
+                next = REQ_WAIT;
+                tb_aes_core_rready_i = 1;
+            end else begin
+               next = WAIT;
+               tb_aes_core_rready_i = 0;
+            end
+        end
+        REQ_WAIT:begin
+            next = tb_aes_core_ready_o && tb_aes_core_rready_i?  DONE : REQ_WAIT;
+            tb_aes_core_valid_i = 0;
+            tb_aes_core_rready_i = 1;
+            cnt_next = cnt;
+        end
+        DONE: begin
+            tb_aes_core_valid_i = 0;
+            tb_aes_core_rready_i = 1;
+
+            if (cnt == MAX_VECTOR-1) begin
+                cnt_next = cnt;
+                next = DONE;
+            end else begin
+                cnt_next = cnt + 1;
+                next = ACK_START;
+            end
+        end
+        default:begin
+            tb_aes_core_valid_i = 0;
+            tb_aes_core_rready_i = 0;
+            next = ACK_START;
+            cnt_next = 0;
+        end
+    endcase
+end
+
+
+always_ff@(posedge clock, negedge nreset)begin
+    if(!nreset)begin
+        current <=ACK_START;
+        cnt <=0;
+        tb_aes_core_rready_i_reg <=0;
+    end else begin
+        current <= next;
+        cnt <= cnt_next;
+        if(cnt == MAX_VECTOR-1) begin
+            $display("finalizando tb");
+            $finish;
+            $fsdbDumpoff;
+
+        end;
+
+        if(current == DONE)begin
+            if(expected_ciphertext == tb_aes_core_data_output)begin
+                $display("PASS %d",cnt);
+            end else  begin
+                $display("FAIL: %d",cnt);
+            end
+        end
+    end
+end
 
 endmodule
