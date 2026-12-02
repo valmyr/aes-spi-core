@@ -7,7 +7,7 @@ logic [127:0]expected_ciphertext;
 typedef enum logic [2:0] {
     ACK_START,
     START,
-    WAIT,
+    WAIT_S,
     REQ_WAIT,
     DONE
 }  state_t;
@@ -48,23 +48,23 @@ initial begin
     $readmemh("../tb/aes_vectores.mem", test_vectors);
 
 	// Basic: dump all signals from tb_top downward, all hierarchy
-    $fsdbDumpfile("waves.fsdb");
+    //$fsdbDumpfile("waves.fsdb");
     // Dump multi-dimensional arrays (memories, packed arrays)
-    $fsdbDumpMDA();
-    $fsdbDumpvars(0, tb);         // 0 = all levels of hierarchy
+    //$fsdbDumpMDA();
+    //$fsdbDumpvars(0, tb);         // 0 = all levels of hierarchy
     
 
 	clock = 0;
 	nreset =1;
-	#5ns
+	#100ns
 	nreset = 0;
 	#5ns
 	nreset=1;
-
+   #100ns
 
 	if(cnt == MAX_VECTOR-1) begin 
         $finish;
-        $fsdbDumpoff;
+        //$fsdbDumpoff;
 
     end
 
@@ -89,10 +89,10 @@ always_comb begin
         START:begin
             tb_aes_core_valid_i = 1;
             tb_aes_core_rready_i = 0;
-            next = tb_aes_core_valid_i && tb_aes_core_ready_o?  WAIT : START;
+            next = tb_aes_core_valid_i && tb_aes_core_ready_o?  WAIT_S : START;
             cnt_next = cnt;
         end
-        WAIT:begin
+        WAIT_S:begin
             tb_aes_core_valid_i = 0;
             cnt_next = cnt;
 
@@ -100,7 +100,7 @@ always_comb begin
                 next = REQ_WAIT;
                 tb_aes_core_rready_i = 1;
             end else begin
-               next = WAIT;
+               next = WAIT_S;
                tb_aes_core_rready_i = 0;
             end
         end
@@ -143,17 +143,18 @@ always_ff@(posedge clock, negedge nreset)begin
         if(cnt == MAX_VECTOR-1) begin
             $display("finalizando tb");
             $finish;
-            $fsdbDumpoff;
+            //$fsdbDumpoff;
 
         end;
 
-        if(current == DONE)begin
-            if(expected_ciphertext == tb_aes_core_data_output)begin
-                $display("PASS %d",cnt);
-            end else  begin
-                $display("FAIL: %d",cnt);
+        if (tb_aes_core_ready_o && tb_aes_core_rready_i && current === REQ_WAIT) begin
+            if (expected_ciphertext == tb_aes_core_data_output) begin
+                $display("\[PASS] cnt=%0d | out=%h | exp=%h", cnt+1, tb_aes_core_data_output, expected_ciphertext);
+            end else begin
+                $display("[FAIL] cnt=%0d | out=%h | exp=%h", cnt+1, tb_aes_core_data_output, expected_ciphertext);
             end
         end
+
     end
 end
 
