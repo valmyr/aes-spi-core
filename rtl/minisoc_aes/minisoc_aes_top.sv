@@ -12,6 +12,7 @@ module aes_core(
 );
 localparam MATRIX_LEN = 4;
 //ShiftRows Rotacional...
+
 logic [7:0] ut_shiftrows_input_data[0:3][0:3];
 logic [7:0] ut_shiftrows_output_data[0:3][0:3];
 logic [127:0] ut_shiftrows_output_data_flatten;
@@ -147,9 +148,7 @@ sub_bytes ut_subbytes(
     .valid_i(ut_subbytes_valid_i),
     .ready_o(ut_subbytes_ready_o),
     .rvalid_o(ut_subbytes_rvalid_o),
-    .rready_i(ut_subbytes_rready_i),
-    .matrix_len(3'h4)
-
+    .rready_i(ut_subbytes_rready_i)
 );
 
 assign ut_shiftrows_input_data = ut_subbytes_output_data;
@@ -184,32 +183,16 @@ assign ut_mixcolumns_gf_input_data = (ut_shift_rows_ena) ? '{default:0}: ut_shif
 always_ff@(posedge clock, negedge nreset)begin
     if(!nreset)begin
         ut_aes_key_exp_key_current <= 0;
-        //ut_addroundkey_key <=0;
-        //ut_addroundkey_data_in <= 0;
-        //ut_mixcolumns_gf_input_data <= '{default:0};
         aes_core_data_output <= 0;
-    end else 
+    end else begin
         aes_core_data_output <= ut_addroundkey_data_out;
-        //if(ut_control_unit_round_count == 0)begin
-        //    ut_addroundkey_key <= aes_core_key_input;
-        //    //ut_addroundkey_data_in <= aes_core_data_input;
-        //end
-        //else begin 
-        //    ut_addroundkey_key <= ut_aes_key_exp_key_next;
-        //    //ut_addroundkey_data_in <= ut_mixcolumns_fg_output_data_flatten;
-        //end
-        //if((ut_control_unit_mixcolumns_ena))
-        //    ut_mixcolumns_gf_input_data <= ut_shiftrows_output_data;
-        //else begin
-        //    ut_mixcolumns_gf_input_data <= '{default:0};
-        //end
-        //if(ut_shift_rows_ena) ut_mixcolumns_gf_input_data <= (ut_control_unit_round_count == 0) ? ut_shiftrows_output_data :'{default:0};
-        //else ut_mixcolumns_gf_input_data <= ut_shiftrows_output_data;
+        //aes_core_data_output <= (aes_core_rvalid_o && aes_core_rready_i) ? ut_addroundkey_data_out: aes_core_data_output;
         if(ut_control_unit_shift_rows_ena)
             if((ut_control_unit_round_count == 0))
                 ut_aes_key_exp_key_current <=  ut_addroundkey_key;  
             else
                 ut_aes_key_exp_key_current <= (ut_control_unit_round_count == 10) ?  0: ut_aes_key_exp_key_next;  
+    end
 end
 
 

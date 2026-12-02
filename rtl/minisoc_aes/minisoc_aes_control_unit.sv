@@ -22,26 +22,34 @@ module aes_control_unit(
 
 
 
-typedef enum logic [2:0] {
-    IDLE,
-    ROUNDKEY,
-    SUBBYTES,
-    SHIFTROWS,
-    MIX_COLUMNS,
-    KEY_EXPANSION,
-    DONE
+typedef enum logic [7:0] {
+    IDLE=8'b00000001,
+    ROUNDKEY=8'b00000010,
+    SUBBYTES=8'b00000100,
+    SHIFTROWS=8'b00001000,
+    MIX_COLUMNS=8'b00010000,
+    KEY_EXPANSION=8'b00100000,
+    DONE=8'b01000000,
+    DONE_R=8'b10000000
 } state_t;
 state_t current, next;
 logic [3:0]round_count_next;
 
-
+logic done_seen;
 always_ff@(posedge clock, negedge nreset)begin
     if(!nreset)begin    
         current <= IDLE;
         round_count <= 0;
+        done_seen <= 0;
     end else begin
         current <= next;
-        if(aes_key_exp_rvalid_o)round_count <= (round_count == 10) ? 0 :round_count_next;
+        if(aes_key_exp_rvalid_o) round_count <= (round_count == 10) ? 0 :round_count_next;
+        else if(current == DONE) round_count <= 0;
+
+        if(current == DONE)
+            done_seen <=1;
+        else 
+            done_seen <= 0;
     end
     
 end 
@@ -49,7 +57,7 @@ end
 
 always_comb case(current)
     IDLE:begin
-        next =  aes_core_valid_i ? ROUNDKEY:IDLE;
+        next =  (aes_core_valid_i && aes_core_ready_o) ? ROUNDKEY:IDLE;
         aes_core_ready_o = 1;
         aes_core_rvalid_o = 0;
         addroundkey_ena = 0;
@@ -62,8 +70,18 @@ always_comb case(current)
     end
     ROUNDKEY:begin
         next = (round_count == 10) ? DONE:SUBBYTES;
+        if((round_count == 10))begin
+            next = DONE;
+        end else begin
+            if(subbytes_ready_o)begin
+                next = SUBBYTES;
+            end else begin
+                next = ROUNDKEY;
+            end
+            
+        end
         aes_core_ready_o = 0;
-        aes_core_rvalid_o = 0;
+        aes_core_rvalid_o = (round_count == 10);
         addroundkey_ena = 1;
         shift_rows_ena = 0;
         mixcolumns_ena = 0;
@@ -73,7 +91,7 @@ always_comb case(current)
         round_count_next = round_count;
     end
     SUBBYTES:begin
-        next = subbytes_rvalid_o ?  SHIFTROWS:SUBBYTES ;
+        next = (subbytes_rvalid_o && subbytes_valid_i) ?  SHIFTROWS:SUBBYTES ;
         aes_core_ready_o = 0;
         aes_core_rvalid_o = 0;
         addroundkey_ena = 0;
@@ -83,7 +101,6 @@ always_comb case(current)
         subbytes_rready_i = 0;
         aes_key_exp_valid_i = 0;
         round_count_next = round_count;
-        
     end
     SHIFTROWS:begin
         if(round_count == 9)
@@ -135,16 +152,16 @@ always_comb case(current)
         round_count_next = aes_key_exp_rvalid_o ? round_count+1: round_count;
     end
     DONE:begin
-        next =  (aes_core_rvalid_o && aes_core_rready_i) ?IDLE:DONE;
+        next = (aes_core_rvalid_o && aes_core_rready_i) ?IDLE:DONE;
         aes_core_ready_o = 0;
         aes_core_rvalid_o = 1;
-        addroundkey_ena = 1;
+        addroundkey_ena = 0;
         shift_rows_ena = 0;
         mixcolumns_ena = 0;
         subbytes_valid_i = 0;
         subbytes_rready_i = 0;
         aes_key_exp_valid_i = 0; 
-        round_count_next =round_count;
+        round_count_next =0;
     end
     default:begin
         next =  aes_core_valid_i ? ROUNDKEY:IDLE;

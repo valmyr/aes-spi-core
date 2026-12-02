@@ -3,7 +3,6 @@ module sub_bytes(
     input  logic nreset,
     input  logic [7:0] input_data[0:3][0:3],
     output logic [7:0] output_data[0:3][0:3],
-    input  logic [3:0] matrix_len           ,
     input  logic valid_i,
     output logic ready_o ,
     output logic rvalid_o,
@@ -83,11 +82,9 @@ always_ff@(posedge clock, negedge nreset)begin
         rows <= 0;
         current <= IDLE;
         output_data <= '{default:0};
-        matrix_len_reg <= 4;
     end else begin
         if(ready_o && valid_i)begin
             input_data_reg <= input_data;
-            matrix_len_reg <= matrix_len;
         end
         if (current == REMAPPING)begin
             output_data[rows][0] <=remapping_out_data00;

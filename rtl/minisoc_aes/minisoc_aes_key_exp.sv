@@ -136,7 +136,7 @@ endcase
 
 
 
-subbytes ut_subbytes(
+sub_bytes ut_subbytes(
     .clock(ut_subbytes_clock),
     .nreset(ut_subbytes_nreset),
     .input_data(ut_subbytes_input_data),
@@ -144,8 +144,7 @@ subbytes ut_subbytes(
     .valid_i(ut_subbytes_valid_i),
     .ready_o(ut_subbytes_ready_o),
     .rvalid_o(ut_subbytes_rvalid_o),
-    .rready_i(ut_subbytes_rready_i),
-    .matrix_len(4)
+    .rready_i(ut_subbytes_rready_i)
 );
 
 
