@@ -11,77 +11,52 @@ module spi_slave(
 
 typedef enum logic [2:0]{
     IDLE,
-    DATA_RX,
-    DATA_TX,
+    DATA,
     DONE
 } state_t;
-state_t current, next_rx,next_tx;
+state_t current,next;
 
+logic [39:0] spi_slave_frame_rx_reg;
+logic [39:0] spi_slave_frame_tx_reg;
 
-logic [7:0]counter_tx;
-logic [7:0]counter_rx;
+logic cs_reg;
+logic [7:0]counter;
 always_ff@(posedge sck, negedge nreset)begin
     if(!nreset)begin
-        current_rx <= IDLE;
-        current_tx <= IDLE;
-        counter_tx <= 0;
-        counter_rx <= 0;
+        current <= IDLE;
+        counter <= 0;
+        spi_slave_frame_tx_reg <=0;
+        spi_slave_frame_rx_reg <=0;
+        cs_reg<=1;
     end else begin
-        spi_slave_frame_rx[current_rx] <= pico;
-        poci <= spi_slave_frame_tx[current_tx];
-
-
-        if(current_rx == DATA_RX)begin
-            counter_rx <= (counter_rx == frame_size-1) ? 1'b0 : counter_rx +1'b1;
+        spi_slave_frame_rx_reg[counter] <= pico;
+        poci <= spi_slave_frame_tx_reg[counter];
+        cs_reg <= cs;
+        current <= next;
+        if(current == DATA)begin
+            counter <= (counter == frame_size-1) || cs ? 1'b0 : counter +1'b1;
         end
+        if(current == DONE)begin
+            spi_slave_frame_tx_reg <= spi_slave_frame_tx;
+            spi_slave_frame_rx <= spi_slave_frame_rx_reg;
 
-
-        if(current_tx == DATA_TX)begin
-            counter_tx <= (counter_tx == frame_size-1) ? 1'b0 : counter_tx +1'b1;
-        end
-        
-
-
-        if(current_rx == DONE)begin
-            spi_slave_spi_frame_data_in <= spi_slave_frame_rx;
-        end
-        if(current_tx == DONE)begin
-            spi_slave_frame_tx <= spi_slave_spi_frame_data_out;
         end
     end
 
 end
-
 always_comb begin
-    case(current_rx)
+    case(current)
         IDLE:begin
-            next_rx = !cs ? DATA_RX : IDLE;
+            next = !cs ? DATA : IDLE;
         end
-        DATA_RX:begin
-            next_rx = !cs ? DONE : DATA_RX;
+        DATA:begin
+            next = cs || (counter == frame_size-1)  ? DONE : DATA;
         end
         DONE:begin
-            next_rx = IDLE;
+            next = IDLE;
         end
         default:begin
-            next_rx = IDLE;
-        end
-    endcase
-end
-
-always_comb begin
-    case(current_tx)
-        IDLE:begin
-            next_tx = !cs ? DATA_TX : IDLE;
-        end
-        DATA_RX:begin
-            next_tx = !cs ? DONE : DATA_TX;
-        end
-        DONE:begin
-            next_tx = IDLE;
-        end
-        default:begin
-            next_tx = IDLE;
+            next = IDLE;
         end
     endcase
 end

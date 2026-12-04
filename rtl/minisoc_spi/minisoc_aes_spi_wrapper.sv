@@ -1,5 +1,4 @@
 module spi_aes_wrapper(
-    input  logic         clock,
     input  logic         nreset,
 
     //registers only read
@@ -25,8 +24,8 @@ logic [39:0] spi_spi_slave_frame_tx;
 logic [7:0]  spi_frame_size;
 
     //spi signals
-logic [39:0]  spi_frame_data_out,
-logic [39:0]  spi_frame_data_in,
+logic [39:0]  spi_frame_data_out;
+logic [39:0]  spi_frame_data_in;
 
 
 localparam WORD_LEN_SPI = 32;
@@ -59,7 +58,7 @@ typedef enum logic {
     READ_REGISTER  =1'h0
 } register_mode_wr_t;
 
-always_ff@(posedge clock, negedge nreset)begin
+always_ff@(posedge spi_sck, negedge nreset)begin
     if(!nreset)begin
         cfg_iv             <='0;
         cfg_key            <='0;
@@ -116,15 +115,15 @@ endcase
 assign {rwb_split_spi_data,addr_split_spi_data,rsv_split_spi_data,data_split_spi_data} = spi_frame_data_in;
 
 
-assign spi_slave_frame_tx = spi_frame_data_out;
-assign spi_frame_data_in = spi_slave_frame_rx;
+assign spi_frame_data_in = spi_spi_slave_frame_rx;
+assign spi_spi_slave_frame_tx = spi_frame_data_out;
 assign spi_frame_size = 40;
 spi_slave spi(
     .sck(spi_sck),
     .pico(spi_pico),
     .poci(spi_poci),
     .cs(spi_cs),
-    .nreset(spi_nreset),
+    .nreset(nreset),
     .spi_slave_frame_rx(spi_spi_slave_frame_rx),
     .spi_slave_frame_tx(spi_spi_slave_frame_tx),
     .frame_size(spi_frame_size)
