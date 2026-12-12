@@ -80,7 +80,6 @@ endcase
 always_ff@(posedge clock, negedge nreset)begin
     if(!nreset)begin
         rows <= 0;
-        current <= IDLE;
         output_data <= '{default:0};
     end else begin
         if(ready_o && valid_i)begin
@@ -93,6 +92,13 @@ always_ff@(posedge clock, negedge nreset)begin
             output_data[rows][3] <=remapping_out_data03;
         end
         rows <= rows_nt;
+    end
+end
+
+always_ff@(posedge clock, negedge nreset)begin
+    if(!nreset)begin
+        current <= IDLE;
+    end else begin
         current <= next;
     end
 end

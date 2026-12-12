@@ -37,9 +37,9 @@ module xtimes(
             if(ena)begin
                 y_s0 <= clean ? 0 : x_data;
                 y_s1 <= clean ? 0 :(x_data << 1);
+                top_bit <= y_s0[7];
             end
         end
     end
-    assign top_bit = y_s0[7];
     assign y_data =  y_s0[7] ? y_s1 ^ 8'h1b :  y_s1;
 endmodule

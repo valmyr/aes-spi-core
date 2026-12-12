@@ -45,15 +45,12 @@ assign rcon_rounds_rom = {
 };
 always_ff@(posedge clock, negedge nreset)begin
     if(!nreset)begin
-        current <= IDLE;
         subword <=0;
         counter_word <=0;
         new_key_matrix <= {default:0};
         iteration_next <=0;
         rotword <= 0;
     end else begin
-        current <= next;
-        
         case(current)
             ROTWORD:begin
             // deslocamento com composição de xor's
@@ -81,6 +78,14 @@ always_ff@(posedge clock, negedge nreset)begin
         end else if(current == DONE) begin
             counter_word <= 0;
         end
+    end
+end
+
+always_ff@(posedge clock, negedge nreset)begin
+    if(!nreset)begin
+        current <= IDLE;
+    end else begin
+        current <= next;
     end
 end
 always_comb case(current)
