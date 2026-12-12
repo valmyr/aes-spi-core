@@ -24,7 +24,6 @@ logic         tb_aes_core_rvalid_o;
 logic         tb_aes_core_rready_i;
 logic [31:0] cnt,cnt_next;
 
-logic [31:0] i;
 aes_core uut_aes_core(
     .clock(clock),
     .nreset(nreset),
@@ -44,27 +43,35 @@ logic [383:0] test_vectors [0:MAX_VECTOR-1];
 
 
 initial begin
+    $set_toggle_region(tb.uut_aes_core);
     $display("Executando tb");
     $readmemh("../tb/aes_vectores.mem", test_vectors);
 
 	// Basic: dump all signals from tb_top downward, all hierarchy
-    //$fsdbDumpfile("waves.fsdb");
+    $fsdbDumpfile("waves.fsdb");
     // Dump multi-dimensional arrays (memories, packed arrays)
-    //$fsdbDumpMDA();
-    //$fsdbDumpvars(0, tb);         // 0 = all levels of hierarchy
+     $fsdbDumpMDA();
+     $fsdbDumpvars(0, tb);         // 0 = all levels of hierarchy
     
+    #40ns; 
+    $toggle_start();
 
 	clock = 0;
 	nreset =1;
-	#100ns
+	#40ns
 	nreset = 0;
-	#5ns
+	#40ns
 	nreset=1;
-   #100ns
+    #40ns
 
 	if(cnt == MAX_VECTOR-1) begin 
+        $display("finalizando tb");
+        $toggle_stop();
+        // Exporta o arquivo SAIF
+        $toggle_report("../sim/atividade_chaveamento.saif", 1.0e-9, "tb.uut_aes_core");
         $finish;
-        //$fsdbDumpoff;
+        $finish;
+        $fsdbDumpoff;
 
     end
 
@@ -74,7 +81,7 @@ logic tb_aes_core_rready_i_reg;
 
 
 
-always #10ns clock = ~clock;
+always #1000ns clock = ~clock;
 
 assign {key, data, expected_ciphertext} = test_vectors[cnt];
 assign array_finish = cnt == MAX_VECTOR;
@@ -142,8 +149,11 @@ always_ff@(posedge clock, negedge nreset)begin
         cnt <= cnt_next;
         if(cnt == MAX_VECTOR-1) begin
             $display("finalizando tb");
+            $toggle_stop();
+            // Exporta o arquivo SAIF
+            $toggle_report("../sim/atividade_chaveamento.saif", 1.0e-9, "tb.uut_aes_core");
             $finish;
-            //$fsdbDumpoff;
+            $fsdbDumpoff;
 
         end;
 
