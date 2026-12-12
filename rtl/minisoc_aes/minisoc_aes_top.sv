@@ -40,6 +40,12 @@ logic [7:0] ut_mixcolumns_op_input_data_packed[3:0][3:0];
 logic [3:0][3:0][7:0] ut_mixcolumns_op_input_data_unpacked;
 logic [127:0]fg_output_data_flatten;
 
+logic       ut_mixcolumns_inv_valid_i;
+logic       ut_mixcolumns_inv_ready_o;
+logic       ut_mixcolumns_inv_rvalid_o;
+logic       ut_mixcolumns_inv_rready_i;
+
+
 //Key Expansion
 logic [127:0]  ut_aes_key_exp_key_current;
 logic [7:0]    ut_aes_key_exp_iteration_current;
@@ -69,6 +75,11 @@ logic    [3:0] ut_control_unit_round_count;
 logic          ut_control_unit_mixcolumns_done;
 logic [127:0]  ut_mixcolumns_fg_output_data_flatten;
 logic [7:0]ut_mixcolumns_fg_output_data[0:3][0:3];
+
+logic          ut_control_unit_mixcolumns_inv_valid_i;
+logic          ut_control_unit_mixcolumns_inv_ready_o;
+logic          ut_control_unit_mixcolumns_inv_rvalid_o;
+logic          ut_control_unit_mixcolumns_inv_rready_i;
 
 
 assign ut_mixcolumns_op_input_data_unpacked = '{
@@ -165,16 +176,30 @@ shift_rows #(.MATRIX_LEN(MATRIX_LEN))ut_shiftrows(
 
 //Mix Columns
 //assign ut_mixcolumns_gf_input_data = ut_control_unit_addroundkey_ena ? '{default:0} : ut_shiftrows_output_data;
+//mix_columns#(.STAGES_XTIMES_SERIAL(8),.STAGES_XTIMES_PARALLEL(4)) ut_mixcolumns(
+//    .clock(clock),
+//    .nreset(nreset),
+//    .ena(ut_mixcolumns_ena),
+//    .done(ut_mixcolumns_done),
+//    .gf_input_data(ut_mixcolumns_gf_input_data),
+//    .op_input_data(ut_mixcolumns_op_input_data_packed), 
+//    .fg_output_data(ut_mixcolumns_fg_output_data),
+//    .fg_output_data_flatten(ut_mixcolumns_fg_output_data_flatten),
+//    .clean(ut_control_unit_shift_rows_ena)
+//);
+
 mix_columns#(.STAGES_XTIMES_SERIAL(8),.STAGES_XTIMES_PARALLEL(4)) ut_mixcolumns(
     .clock(clock),
     .nreset(nreset),
-    .ena(ut_mixcolumns_ena),
     .done(ut_mixcolumns_done),
     .gf_input_data(ut_mixcolumns_gf_input_data),
     .op_input_data(ut_mixcolumns_op_input_data_packed), 
     .fg_output_data(ut_mixcolumns_fg_output_data),
     .fg_output_data_flatten(ut_mixcolumns_fg_output_data_flatten),
-    .clean(ut_control_unit_shift_rows_ena)
+    .valid_i(ut_mixcolumns_inv_valid_i),
+    .ready_o(ut_mixcolumns_inv_ready_o),
+    .rvalid_o(ut_mixcolumns_inv_rvalid_o),
+    .rready_i(ut_mixcolumns_inv_rready_i)
 );
 
 assign ut_mixcolumns_gf_input_data = (ut_shift_rows_ena) ? '{default:0}: ut_shiftrows_output_data ;
@@ -231,8 +256,18 @@ aes_control_unit ut_aes_control_unit(
    .shift_rows_ena(ut_control_unit_shift_rows_ena),
    .addroundkey_ena(ut_control_unit_addroundkey_ena),
    .mixcolumns_done(ut_control_unit_mixcolumns_done),
-   .round_count(ut_control_unit_round_count)
+   .round_count(ut_control_unit_round_count),
+   .mixcolumns_inv_valid_i(ut_control_unit_mixcolumns_inv_valid_i),
+   .mixcolumns_inv_ready_o(ut_control_unit_mixcolumns_inv_ready_o),
+   .mixcolumns_inv_rvalid_o(ut_control_unit_mixcolumns_inv_rvalid_o),
+   .mixcolumns_inv_rready_i(ut_control_unit_mixcolumns_inv_rready_i)
 );
+assign ut_mixcolumns_inv_valid_i = ut_control_unit_mixcolumns_inv_valid_i;
+assign ut_control_unit_mixcolumns_inv_ready_o = ut_mixcolumns_inv_ready_o;
+assign ut_control_unit_mixcolumns_inv_rvalid_o =ut_mixcolumns_inv_rvalid_o;
+assign ut_mixcolumns_inv_rready_i = ut_control_unit_mixcolumns_inv_rready_i;
+
+
 
 //matrix2vec #(.MATRIX_LEN(MATRIX_LEN))matrix2vec_flatten0(
 //    .data_in(ut_subbytes_output_data),
