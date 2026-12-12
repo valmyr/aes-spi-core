@@ -2,22 +2,25 @@
 SIM_DIR=sim
 #Arquivos
 RTL_FILES=../list_file_dut.lst
-TB_FILES=../list_file_tb.lst
+
 RTL_FILES_IMPL=../syn/impl.v
 LIB_FILES=../lib/saed32nm.v
 #WAVE_CONFIG =
 #Top do testbench
-TOP=tb
-
+TOP ?= tb
 CLK_PERIOD ?= 20
- 
+
+TB_FILES ?= list_file_tb.lst
 #Passo 0: Criar diretório de simulação
 init:
 	mkdir -p $(SIM_DIR)
 
 #Passo 1: Verificação de Sintaxe
+rtl_list:
+	cd $(SIM_DIR)				&& \
+	cat ../list_file_dut.lst 		\
 
-syntax:init
+syntax_rtl_simulation:init
 	cd $(SIM_DIR)				&& \
 		 vlogan -full64 		\
 		 -sverilog			    \
@@ -25,15 +28,16 @@ syntax:init
 		 +lint=all			    \
 		 -timescale=1ns/1ns		\
 		 -f $(RTL_FILES)		\
-		 -f $(TB_FILES)		
+		 -f ../$(TB_FILES)		
 
-syntax_pos_impl:
+
+syntax_gate_level_simulation:
 	cd $(SIM_DIR)				&& \
 		 vlogan -full64 		\
 		 -sverilog			    \
 		 -kdb     			    \
 		 +lint=all			    \
-		 -timescale=1ns/1ns		\
+		 -timescale=1us/1ns		\
 		../syn/impl.v 			\
 		../lib/saed32nm.v		\
 		../tb/tb.sv				\
@@ -49,7 +53,7 @@ synthesis:
 
 
 #Passo 2: Compilação/Elaboração
-compile:syntax
+compile_rtl_simulation:syntax_rtl_simulation
 	cd $(SIM_DIR) 				  &&\
 	vcs -full64 				\
 	-debug_access+all 			\
@@ -60,24 +64,49 @@ compile_pos_synth:syntax_pos_synth
 	vcs -full64 				\
 	-debug_access+all 			\
 	-kdb $(TOP)
-compile_pos_impl:syntax_pos_impl
+
+#vcs -sdf min|typ|max:instance_name:file.sdf \
+
+compile_gate_level_simulation:syntax_gate_level_simulation
 	cd $(SIM_DIR) 				  &&\
-	vcs -full64 				\
-	-debug_access+all 			\
-	-kdb $(TOP)	
+	vcs -full64 					\
+		-debug_access+all 			\
+		-kdb $(TOP)	
+
+compile_gate_level_simulation_sdf:syntax_gate_level_simulation
+	cd $(SIM_DIR) 				  &&\
+	vcs -full64 					\
+	-sdf typ:tb.uut_aes_core:"../syn/delay_gates.sdf" \
+		-debug_access+all 			\
+		-kdb $(TOP)	
+
+
+
 #Passo 3: Rodar Simulação
-run:compile
+
+rtl_simulation:compile_rtl_simulation
 	cd $(SIM_DIR) && \
-	./simv
-run_gui:compile
-	cd $(SIM_DIR) && \
-	./simv -gui
-run_pos_impl:compile_pos_impl
-	cd $(SIM_DIR) && \
-	./simv
-run_gui_pos_impl:compile_pos_impl
+	./simv 
+gui_rtl_simulation:compile_rtl_simulation
 	cd $(SIM_DIR) && \
 	./simv -gui
+
+gate_level_simulation:compile_gate_level_simulation
+	cd $(SIM_DIR) && \
+	./simv
+gui_gate_level_simulation:compile_gate_level_simulation
+	cd $(SIM_DIR) && \
+	./simv -gui
+
+
+gate_level_simulation_sdf:compile_gate_level_simulation_sdf
+	cd $(SIM_DIR) && \
+	./simv
+gui_gate_level_simulation_sdf:compile_gate_level_simulation_sdf
+	cd $(SIM_DIR) && \
+	./simv -gui
+
+
 #Passo 4: Abrir o waveform no Verdi -sswr signal.rc
 waves:run
 	cd $(SIM_DIR) &&\
