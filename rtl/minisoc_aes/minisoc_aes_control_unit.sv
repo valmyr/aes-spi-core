@@ -17,7 +17,11 @@ module aes_control_unit(
     output  logic shift_rows_ena,
     output  logic addroundkey_ena,
     input   logic mixcolumns_done,
-    output  logic [3:0]round_count
+    output  logic [3:0]round_count,
+    output  logic mixcolumns_inv_valid_i,
+    input   logic mixcolumns_inv_ready_o,
+    input   logic mixcolumns_inv_rvalid_o,
+    output  logic mixcolumns_inv_rready_i
 );
 
 
@@ -49,13 +53,18 @@ logic [3:0]round_count_next;
 logic done_seen;
 always_ff@(posedge clock, negedge nreset)begin
     if(!nreset)begin    
-        current <= IDLE;
         round_count <= 0;
         done_seen <= 0;
     end else begin
-        current <= next;
         if(current == KEY_EXPANSION && aes_key_exp_rvalid_o && aes_key_exp_valid_i) round_count <= round_count+1;
         else if(current == DONE) round_count <= 0;
+    end
+end 
+always_ff@(posedge clock, negedge nreset)begin
+    if(!nreset)begin    
+        current <= IDLE;
+    end else begin
+        current <= next;
     end
 end 
 always_comb case(current)
@@ -70,6 +79,8 @@ always_comb case(current)
         subbytes_rready_i = 0;
         aes_key_exp_valid_i = 0;
         aes_key_exp_rready_i = 0;
+        mixcolumns_inv_valid_i = 0;
+        mixcolumns_inv_rready_i = 0;
     end
     ROUNDKEY:begin
         next = (round_count == 10) ? DONE:SUBBYTES;
@@ -91,7 +102,8 @@ always_comb case(current)
         subbytes_rready_i = 0;
         aes_key_exp_valid_i = 0;
         aes_key_exp_rready_i = 1;
-
+        mixcolumns_inv_valid_i = 0;
+        mixcolumns_inv_rready_i = 1;
     end
     SUBBYTES:begin
         next = (subbytes_rvalid_o && subbytes_valid_i) ?  SHIFTROWS:SUBBYTES ;
@@ -104,13 +116,18 @@ always_comb case(current)
         subbytes_rready_i = 0;
         aes_key_exp_valid_i = 0;
         aes_key_exp_rready_i = 0;
-
+        mixcolumns_inv_valid_i = 0;
+        mixcolumns_inv_rready_i = 0;
+        mixcolumns_inv_valid_i = 0;
+        mixcolumns_inv_rready_i = 0;
     end
     SHIFTROWS:begin
-        if(round_count == 9)
+        if(round_count == 9)begin
             next = KEY_EXPANSION;
-        else begin
+            mixcolumns_inv_valid_i = 0;
+        end else begin
             next = MIX_COLUMNS;
+            mixcolumns_inv_valid_i = 0;
         end
         aes_core_ready_o = 0;
         aes_core_rvalid_o = 0;
@@ -121,11 +138,10 @@ always_comb case(current)
         subbytes_rready_i = 0;
         aes_key_exp_valid_i = 0;  
         aes_key_exp_rready_i = 0;
-
-
+        mixcolumns_inv_rready_i = 0;
     end
     MIX_COLUMNS:begin
-        next = mixcolumns_done ? KEY_EXPANSION: MIX_COLUMNS;
+        next = (mixcolumns_inv_rvalid_o) ? KEY_EXPANSION: MIX_COLUMNS;
         aes_core_ready_o = 0;
         aes_core_rvalid_o = 0;
         addroundkey_ena = 0;
@@ -135,10 +151,10 @@ always_comb case(current)
         subbytes_rready_i = 0;
         aes_key_exp_valid_i = 0;
         aes_key_exp_rready_i = 0;
+        mixcolumns_inv_valid_i = 1;
+        mixcolumns_inv_rready_i = 0;
 
     end
-    
-    
     KEY_EXPANSION:begin
         if(aes_key_exp_rvalid_o) begin
             next = ROUNDKEY;
@@ -155,7 +171,8 @@ always_comb case(current)
         subbytes_rready_i = 1;
         aes_key_exp_valid_i = 1;
         aes_key_exp_rready_i = 0;
-
+        mixcolumns_inv_valid_i = 0;
+        mixcolumns_inv_rready_i = 0;
     end
     DONE:begin
         next = aes_core_rvalid_o && aes_core_rready_i ? IDLE:DONE;
@@ -168,6 +185,8 @@ always_comb case(current)
         subbytes_rready_i = 0;
         aes_key_exp_valid_i = 0; 
         aes_key_exp_rready_i = 0;
+        mixcolumns_inv_valid_i = 0;
+        mixcolumns_inv_rready_i = 0;
 
     end
     default:begin
@@ -181,7 +200,8 @@ always_comb case(current)
         subbytes_rready_i = 0;
         aes_key_exp_valid_i = 0;
         aes_key_exp_rready_i = 0;
-
+        mixcolumns_inv_valid_i = 0;
+        mixcolumns_inv_rready_i = 0;
     end
 endcase 
 endmodule
