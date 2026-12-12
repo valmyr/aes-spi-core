@@ -1,3 +1,5 @@
+// CPOL = 0 clock IDLE LOW. Rising () low-to-high)
+// CPHA = 0 Data is sampled on the first (leading) clock edge
 module spi_slave(
     input  logic sck,
     input  logic pico,
@@ -6,7 +8,7 @@ module spi_slave(
     input  logic nreset,
     output logic [39:0] spi_slave_frame_rx,
     input  logic [39:0] spi_slave_frame_tx,
-    input logic  [7:0]  frame_size
+    input  logic  [7:0]  frame_size
 );
 
 typedef enum logic [2:0]{
@@ -23,7 +25,6 @@ logic cs_reg;
 logic [7:0]counter;
 always_ff@(posedge sck, negedge nreset)begin
     if(!nreset)begin
-        current <= IDLE;
         counter <= 0;
         spi_slave_frame_tx_reg <=0;
         spi_slave_frame_rx_reg <=0;
@@ -32,7 +33,6 @@ always_ff@(posedge sck, negedge nreset)begin
         spi_slave_frame_rx_reg[counter] <= pico;
         poci <= spi_slave_frame_tx_reg[counter];
         cs_reg <= cs;
-        current <= next;
         if(current == DATA)begin
             counter <= (counter == frame_size-1) || cs ? 1'b0 : counter +1'b1;
         end
@@ -44,6 +44,15 @@ always_ff@(posedge sck, negedge nreset)begin
     end
 
 end
+always_ff@(posedge sck, negedge nreset)begin
+    if(!nreset)begin
+        current <= IDLE;
+    end else begin
+        current <= next;
+    end
+end
+
+
 always_comb begin
     case(current)
         IDLE:begin

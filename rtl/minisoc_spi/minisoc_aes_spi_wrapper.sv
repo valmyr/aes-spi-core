@@ -66,6 +66,7 @@ always_ff@(posedge spi_sck, negedge nreset)begin
         cfg_num_blocks     <='0;
         cfg_aes_control    <='0;
         cfg_system_control <='0;
+        spi_frame_data_out <='0;
     end else begin
         case(rwb_split_spi_data)
             WRITE_REGISTER:begin
