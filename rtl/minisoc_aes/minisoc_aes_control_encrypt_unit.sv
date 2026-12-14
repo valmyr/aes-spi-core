@@ -9,10 +9,10 @@ module minisoc_aes_control_encrypt_unit(
     input   logic aes_key_exp_ready_o,
     input   logic aes_key_exp_rvalid_o,
     output  logic aes_key_exp_rready_i,
-    input   logic aes_core_valid_i,
-    output  logic aes_core_ready_o, 
-    output  logic aes_core_rvalid_o,
-    input   logic aes_core_rready_i,
+    input   logic aes_encrypt_valid_i,
+    output  logic aes_encrypt_ready_o, 
+    output  logic aes_encrypt_rvalid_o,
+    input   logic aes_encrypt_rready_i,
     output  logic mixcolumns_ena,
     output  logic shift_rows_ena,
     output  logic addroundkey_ena,
@@ -69,9 +69,9 @@ always_ff@(posedge clock, negedge nreset)begin
 end 
 always_comb case(current)
     IDLE:begin
-        next =  (aes_core_valid_i && aes_core_ready_o) ? ROUNDKEY:IDLE;
-        aes_core_ready_o = 1;
-        aes_core_rvalid_o = 0;
+        next =  (aes_encrypt_valid_i && aes_encrypt_ready_o) ? ROUNDKEY:IDLE;
+        aes_encrypt_ready_o = 1;
+        aes_encrypt_rvalid_o = 0;
         addroundkey_ena = 0;
         shift_rows_ena = 0;
         mixcolumns_ena = 0;
@@ -93,8 +93,8 @@ always_comb case(current)
                 next = ROUNDKEY;
             end
         end
-        aes_core_ready_o = 0;
-        aes_core_rvalid_o =0;
+        aes_encrypt_ready_o = 0;
+        aes_encrypt_rvalid_o =0;
         addroundkey_ena = 1;
         shift_rows_ena = 0;
         mixcolumns_ena = 0;
@@ -107,8 +107,8 @@ always_comb case(current)
     end
     SUBBYTES:begin
         next = (subbytes_rvalid_o && subbytes_valid_i) ?  SHIFTROWS:SUBBYTES ;
-        aes_core_ready_o = 0;
-        aes_core_rvalid_o = 0;
+        aes_encrypt_ready_o = 0;
+        aes_encrypt_rvalid_o = 0;
         addroundkey_ena = 0;
         shift_rows_ena = 0;
         mixcolumns_ena = 0;
@@ -129,8 +129,8 @@ always_comb case(current)
             next = MIX_COLUMNS;
             mixcolumns_inv_valid_i = 0;
         end
-        aes_core_ready_o = 0;
-        aes_core_rvalid_o = 0;
+        aes_encrypt_ready_o = 0;
+        aes_encrypt_rvalid_o = 0;
         addroundkey_ena = 0;
         shift_rows_ena = 1;
         mixcolumns_ena = 0;
@@ -142,8 +142,8 @@ always_comb case(current)
     end
     MIX_COLUMNS:begin
         next = (mixcolumns_inv_rvalid_o) ? KEY_EXPANSION: MIX_COLUMNS;
-        aes_core_ready_o = 0;
-        aes_core_rvalid_o = 0;
+        aes_encrypt_ready_o = 0;
+        aes_encrypt_rvalid_o = 0;
         addroundkey_ena = 0;
         shift_rows_ena = 0;
         mixcolumns_ena = 1;
@@ -163,8 +163,8 @@ always_comb case(current)
             next = KEY_EXPANSION;
             addroundkey_ena = 0;
         end
-        aes_core_ready_o = 0;
-        aes_core_rvalid_o = 0;
+        aes_encrypt_ready_o = 0;
+        aes_encrypt_rvalid_o = 0;
         shift_rows_ena = 0;
         mixcolumns_ena = 0;
         subbytes_valid_i = 0;
@@ -175,9 +175,9 @@ always_comb case(current)
         mixcolumns_inv_rready_i = 0;
     end
     DONE:begin
-        next = aes_core_rvalid_o && aes_core_rready_i ? IDLE:DONE;
-        aes_core_ready_o = 0;
-        aes_core_rvalid_o = 1;
+        next = aes_encrypt_rvalid_o && aes_encrypt_rready_i ? IDLE:DONE;
+        aes_encrypt_ready_o = 0;
+        aes_encrypt_rvalid_o = 1;
         addroundkey_ena = 0;
         shift_rows_ena = 0;
         mixcolumns_ena = 0;
@@ -191,8 +191,8 @@ always_comb case(current)
     end
     default:begin
         next =  IDLE;
-        aes_core_ready_o = 0;
-        aes_core_rvalid_o = 0;
+        aes_encrypt_ready_o = 0;
+        aes_encrypt_rvalid_o = 0;
         addroundkey_ena = 0;
         shift_rows_ena = 0;
         mixcolumns_ena = 0;
