@@ -18,6 +18,7 @@ module minisoc_aes_control_decrypt_unit(
     output  logic addroundkey_ena,
     input   logic mixcolumns_done,
     output  logic [3:0]round_count,
+    output  logic [3:0]round_count_readmem,
     output  logic mixcolumns_inv_valid_i,
     input   logic mixcolumns_inv_ready_o,
     input   logic mixcolumns_inv_rvalid_o,
@@ -45,7 +46,11 @@ always_ff@(posedge clock, negedge nreset)begin
         done_seen <= 0;
     end else begin
         if(current == KEY_EXPANSION_INV && aes_key_exp_rvalid_o && aes_key_exp_valid_i) round_count <= round_count+1;
-        if(current == ROUNDKEY_INV) round_count <= round_count-1;
+        if(current == IDLE)begin
+            round_count_readmem = 9;
+        end else if(current == MIX_COLUMNS_INV && mixcolumns_inv_rvalid_o) begin
+            round_count_readmem <= (round_count_readmem == 0)? round_count_readmem:round_count_readmem - 1;
+        end
     end
 end 
 always_ff@(posedge clock, negedge nreset)begin
@@ -71,9 +76,9 @@ always_comb case(current)
         mixcolumns_inv_rready_i = 0;
     end
     KEY_EXPANSION_INV:begin
-        next =  round_count == 10 ? ROUNDKEY_INV: KEY_EXPANSION_INV;
+        next =  (round_count == 10) && (aes_decrypt_rvalid_o && aes_decrypt_ready_o) ? ROUNDKEY_INV: KEY_EXPANSION_INV;
         aes_decrypt_ready_o = 1;
-        aes_decrypt_rvalid_o = 0;
+        aes_decrypt_rvalid_o = round_count == 10;
         addroundkey_ena = 0;
         shift_rows_ena = 0;
         mixcolumns_ena = 0;
@@ -128,14 +133,14 @@ always_comb case(current)
         mixcolumns_inv_rready_i = 0;
     end
     MIX_COLUMNS_INV:begin
-        next = (mixcolumns_inv_rvalid_o) ? KEY_EXPANSION_INV: MIX_COLUMNS_INV;
+        next = (mixcolumns_inv_rvalid_o) ? ROUNDKEY_INV: MIX_COLUMNS_INV;
         aes_decrypt_ready_o = 0;
         aes_decrypt_rvalid_o = 0;
         addroundkey_ena = 0;
         shift_rows_ena = 0;
         mixcolumns_ena = 1;
         subbytes_valid_i = 0;
-        subbytes_rready_i = 0;
+        subbytes_rready_i = 1;
         aes_key_exp_valid_i = 0;
         aes_key_exp_rready_i = 0;
         mixcolumns_inv_valid_i = 1;
