@@ -13,6 +13,8 @@ module minisoc_aes_decrypt(
 localparam MATRIX_LEN = 4;
 //ShiftRows Rotacional...
 
+
+
 logic [7:0] ut_shiftrows_input_data[0:3][0:3];
 logic [7:0] ut_shiftrows_output_data[0:3][0:3];
 logic [127:0] ut_shiftrows_output_data_flatten;
@@ -55,7 +57,7 @@ logic          ut_aes_key_exp_valid_i;
 logic          ut_aes_key_exp_ready_o;
 logic          ut_aes_key_exp_rvalid_o;
 logic          ut_aes_key_exp_rready_i;
-logic [127:0]  ut_aes_key_exp_mem[9:0];
+logic [127:0]  ut_aes_key_exp_mem[10:0];
 // Unit control aes
 logic          ut_control_unit_subbytes_valid_i;
 logic          ut_control_unit_subbytes_ready_o;
@@ -117,46 +119,41 @@ assign ut_addroundkey_ena                  = ut_control_unit_addroundkey_ena;
 assign ut_control_unit_mixcolumns_done     = ut_mixcolumns_done;
 
 
+logic [127:0] ut_addroundkey_data_out0;
+logic [7:0] ut_addroundkey_data_out0_matrix[3:0][3:0];
 
-
-matrix2vec #(.MATRIX_LEN(MATRIX_LEN))matrix2vec_flatten0(
-    .data_in(ut_shiftrows_output_data),
-    .data_out(ut_shiftrows_output_data_flatten)
-);
-
-
-always_comb begin
-    if(ut_control_unit_round_count_readmem == 9 && ut_addroundkey_ena)
-        ut_addroundkey_data_in = aes_decrypt_data_input;
-    else if(ut_control_unit_round_count_readmem == 8 && ut_addroundkey_ena)
-        ut_addroundkey_data_in = ut_shiftrows_output_data_flatten;
-    else
-        ut_addroundkey_data_in = ut_mixcolumns_fg_output_data_flatten;
-end
-
-
-// addrround key
-add_round_key ut_addroundkey(
+add_round_key ut_addroundkey0(
     .clock(clock),
     .nreset(nreset),
-    .ena(ut_addroundkey_ena),
-    .data_in(ut_addroundkey_data_in),
+    .ena(ut_addroundkey_ena && ut_control_unit_round_count_readmem == 10),
+    .data_in(aes_decrypt_data_input),
     .key(ut_addroundkey_key),
-    .data_out(ut_addroundkey_data_out)
+    .data_out(ut_addroundkey_data_out0)
 );
 
-logic [7:0] tmp[0:3][0:3];
-//vec2matrix
-vec2matrix #(.MATRIX_LEN(MATRIX_LEN))vex2matrix_unflatten(
-    .data_in(ut_addroundkey_data_out),
-    .data_out(tmp)
+vec2matrix #(.MATRIX_LEN(MATRIX_LEN))vex2matrix_unflatten00(
+    .data_in(ut_addroundkey_data_out0),
+    .data_out(ut_addroundkey_data_out0_matrix)
 );
-assign ut_subbytes_input_data = (ut_control_unit_round_count_readmem < 8)? ut_mixcolumns_fg_output_data : tmp;
 
+
+//A definir
+assign ut_shiftrows_input_data = (ut_control_unit_round_count_readmem == 10) ? ut_addroundkey_data_out0_matrix : ut_mixcolumns_fg_output_data;
+
+//Shift Rows
+inv_shift_rows #(.MATRIX_LEN(MATRIX_LEN))ut_shiftrows_inv(
+    .clock(clock),
+    .nreset(nreset),
+    .ena(ut_shift_rows_ena),
+    .input_data(ut_shiftrows_input_data),
+    .output_data(ut_shiftrows_output_data)
+);
+    
+assign ut_subbytes_input_data = ut_shiftrows_output_data;
 
 
 //Sub Bytes
-inv_sub_bytes ut_subbytes(
+inv_sub_bytes ut_subbytes_inv(
     .clock(clock),
     .nreset(nreset),
     .input_data(ut_subbytes_input_data),
@@ -167,39 +164,39 @@ inv_sub_bytes ut_subbytes(
     .rready_i(ut_subbytes_rready_i)
 );
 
-assign ut_shiftrows_input_data = ut_subbytes_output_data;
-    
-//Shift Rows
-inv_shift_rows #(.MATRIX_LEN(MATRIX_LEN))ut_shiftrows(
+logic [127:0]ut_subbytes_output_data_vec;
+
+matrix2vec #(.MATRIX_LEN(MATRIX_LEN))matrix2vec_flatten0(
+    .data_in(ut_subbytes_output_data),
+    .data_out(ut_subbytes_output_data_vec)
+);
+
+assign ut_addroundkey_data_in = ut_subbytes_output_data_vec;
+// addrround key
+add_round_key ut_addroundkey(
     .clock(clock),
     .nreset(nreset),
-    .ena(ut_shift_rows_ena),
-    .input_data(ut_shiftrows_input_data),
-    .output_data(ut_shiftrows_output_data)
+    .ena(ut_addroundkey_ena&& ut_control_unit_round_count_readmem !=10),
+    .data_in(ut_addroundkey_data_in),
+    .key(ut_addroundkey_key),
+    .data_out(ut_addroundkey_data_out)
 );
-    
 
-//Mix Columns
-//assign ut_mixcolumns_gf_input_data = ut_control_unit_addroundkey_ena ? '{default:0} : ut_shiftrows_output_data;
-//mix_columns#(.STAGES_XTIMES_SERIAL(8),.STAGES_XTIMES_PARALLEL(4)) ut_mixcolumns(
-//    .clock(clock),
-//    .nreset(nreset),
-//    .ena(ut_mixcolumns_ena),
-//    .done(ut_mixcolumns_done),
-//    .gf_input_data(ut_mixcolumns_gf_input_data),
-//    .op_input_data(ut_mixcolumns_op_input_data_packed), 
-//    .fg_output_data(ut_mixcolumns_fg_output_data),
-//    .fg_output_data_flatten(ut_mixcolumns_fg_output_data_flatten),
-//    .clean(ut_control_unit_shift_rows_ena)
-//);DECRYPT ENCRYPT
 
-mix_columns#(.STAGES_XTIMES_SERIAL(8),.STAGES_XTIMES_PARALLEL(4)) ut_mixcolumns(
+
+//vec2matrix
+vec2matrix #(.MATRIX_LEN(MATRIX_LEN))vex2matrix_unflatten(
+    .data_in(ut_addroundkey_data_out),
+    .data_out(ut_mixcolumns_gf_input_data)
+);
+
+mix_columns#(.STAGES_XTIMES_SERIAL(8),.STAGES_XTIMES_PARALLEL(4)) ut_mixcolumns_inv(
     .clock(clock),
     .nreset(nreset),
     .done(ut_mixcolumns_done),
     .gf_input_data(ut_mixcolumns_gf_input_data),
     .op_input_data(ut_mixcolumns_op_input_data_packed), 
-    .fg_output_data(ut_mixcolumns_fg_output_data),
+    .fg_output_data_transposed(ut_mixcolumns_fg_output_data),
     .fg_output_data_flatten(ut_mixcolumns_fg_output_data_flatten),
     .valid_i(ut_mixcolumns_inv_valid_i),
     .ready_o(ut_mixcolumns_inv_ready_o),
@@ -207,16 +204,8 @@ mix_columns#(.STAGES_XTIMES_SERIAL(8),.STAGES_XTIMES_PARALLEL(4)) ut_mixcolumns(
     .rready_i(ut_mixcolumns_inv_rready_i)
 );
 
-//assign ut_mixcolumns_gf_input_data = (ut_shift_rows_ena) ? '{default:0}: ut_shiftrows_output_data ;
-///condição countador == 9
-///condição countador == 9
-always_comb begin 
-    if(ut_shift_rows_ena && ut_control_unit_round_count_readmem == 9)
-        ut_mixcolumns_gf_input_data = ut_shiftrows_output_data;
-    else 
-        ut_mixcolumns_gf_input_data = ut_subbytes_input_data;
-    
-end
+
+
 //assign ut_mixcolumns_gf_input_data = ut_shiftrows_output_data; 
 //Mux com registrador.
 always_ff@(posedge clock, negedge nreset)begin
@@ -226,11 +215,11 @@ always_ff@(posedge clock, negedge nreset)begin
     end else begin
         //aes_decrypt_data_output <= ut_addroundkey_data_out;
         aes_decrypt_data_output <= (aes_decrypt_rvalid_o && aes_decrypt_rready_i) ? ut_addroundkey_data_out: 0;
-        //if(ut_control_unit_shift_rows_ena)
-        if((ut_aes_key_exp_iteration_next == 0) &&  (ut_aes_key_exp_valid_i && ut_aes_key_exp_ready_o))
+        if(aes_decrypt_valid_i && aes_decrypt_ready_o)begin
             ut_aes_key_exp_key_current <=  aes_decrypt_key_input;
-        if(ut_aes_key_exp_rvalid_o && ut_aes_key_exp_rready_i)
+        end else if(ut_aes_key_exp_rvalid_o && ut_aes_key_exp_rready_i)
             ut_aes_key_exp_key_current <= ut_aes_key_exp_key_next;  
+
     end
 end
 
@@ -238,10 +227,10 @@ always_ff@(posedge clock, negedge nreset)begin
     if(!nreset)begin
         ut_aes_key_exp_mem <= '{default:0};
     end else begin
-        if((ut_aes_key_exp_iteration_next == 0))begin
+        if((aes_decrypt_valid_i && aes_decrypt_ready_o))begin
             ut_aes_key_exp_mem[0] <= aes_decrypt_key_input;
         end else if (ut_aes_key_exp_rvalid_o && ut_aes_key_exp_rready_i)begin
-            ut_aes_key_exp_mem[ut_control_unit_round_count] <= ut_aes_key_exp_key_next;
+            ut_aes_key_exp_mem[ut_control_unit_round_count] <= ut_aes_key_exp_key_current;
         end
     end
 end
