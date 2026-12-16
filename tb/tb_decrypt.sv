@@ -14,7 +14,7 @@ typedef enum logic [2:0] {
 
 state_t next, current;
 logic array_finish;
-localparam MAX_VECTOR = 128;
+localparam MAX_VECTOR = 127;
 logic [127:0] tb_aes_core_data_input[MAX_VECTOR-1:0];
 logic [127:0] tb_aes_core_key_input[MAX_VECTOR-1:0];
 logic [127:0] tb_aes_core_data_output;
@@ -24,16 +24,27 @@ logic         tb_aes_core_rvalid_o;
 logic         tb_aes_core_rready_i;
 logic [31:0] cnt,cnt_next;
 
+logic [127:0] dut_key;   
+logic [127:0] dut_data;
+logic         dut_valid_i;
+logic         dut_rready_i;
+
+assign #4ns dut_key      = key;
+assign #4ns dut_data     = data;
+assign #4ns dut_valid_i  = tb_aes_core_valid_i;
+assign #4ns dut_rready_i = tb_aes_core_rready_i;
+
+
 minisoc_aes_decrypt uut_aes_core(
     .clock(clock),
     .nreset(nreset),
-    .aes_decrypt_data_input(data),
-    .aes_decrypt_key_input(key),
+    .aes_decrypt_data_input(dut_data),
+    .aes_decrypt_key_input(dut_key),
     .aes_decrypt_data_output(tb_aes_core_data_output),
-    .aes_decrypt_valid_i(tb_aes_core_valid_i),
+    .aes_decrypt_valid_i(dut_valid_i),
     .aes_decrypt_ready_o(tb_aes_core_ready_o),
     .aes_decrypt_rvalid_o(tb_aes_core_rvalid_o),
-    .aes_decrypt_rready_i(tb_aes_core_rready_i)
+    .aes_decrypt_rready_i(dut_rready_i)
 );
 
 logic [383:0] test_vectors [0:MAX_VECTOR-1];
@@ -41,8 +52,12 @@ logic [383:0] test_vectors [0:MAX_VECTOR-1];
 
 
 initial begin
+    
+	clock = 0;
+	nreset =1;
+
     $set_toggle_region(tb.uut_aes_core);
-    $readmemh("../tb/aes_vectores.mem", test_vectors);
+    $readmemh("../tb/aes_vectores_decrypt.mem", test_vectors);
 
 	// Basic: dump all signals from tb_top downward, all hierarchy
     $fsdbDumpfile("waves.fsdb");
@@ -50,18 +65,12 @@ initial begin
      $fsdbDumpMDA();
      $fsdbDumpvars(0, tb);         // 0 = all levels of hierarchy
     
-    #40ns; 
+    #4ns;
     $toggle_start();
-    $display("\[\033[32m Start encrypt mode]\033[0m");
+    $display("\[\033[32m Start decrypt mode]\033[0m");
 
-
-	clock = 0;
-	nreset =1;
-	#40ns
-	nreset = 0;
-	#40ns
-	nreset=1;
-    #40ns
+    @(negedge clock) nreset = 0;
+    @(negedge clock) nreset = 1;
 
 	if(cnt == MAX_VECTOR-1) begin 
         $display("finalizando tb");
@@ -73,14 +82,15 @@ initial begin
         $fsdbDumpoff;
 
     end
-
+      #1000000s;
+      $fatal(1, "Timeout de simulacao atingido em %0t", $time);
 end
 
 logic tb_aes_core_rready_i_reg;
 
 
 
-always #1000ns clock = ~clock;
+always #4ns clock = ~clock;
 
 assign {key, data, expected_ciphertext} = test_vectors[cnt];
 assign array_finish = cnt == MAX_VECTOR;
