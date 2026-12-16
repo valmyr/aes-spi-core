@@ -39,12 +39,10 @@ typedef enum logic [1:0] {
 state_t current, next;
 
 logic [7:0] rows;
-logic [7:0] rows_nt;
 logic [7:0] remapping_out_data00;
 logic [7:0] remapping_out_data01;
 logic [7:0] remapping_out_data02;
 logic [7:0] remapping_out_data03;
-logic [7:0] matrix_len_reg;
 logic [3:0] s_box_x0,s_box_y0;
 logic [3:0] s_box_x1,s_box_y1;
 logic [3:0] s_box_x2,s_box_y2;
@@ -55,25 +53,21 @@ always_comb case(current)
         ready_o = 1;
         rvalid_o = 0;
         next = ready_o && valid_i ? REMAPPING: IDLE;
-        rows_nt = 0;
     end
     REMAPPING:begin
         ready_o = 0;
         rvalid_o = 0;
-        rows_nt = rows + 1'b1 ;
         next   = (rows == MATRIZ_LEN-1) ? DONE: REMAPPING;
     end
     DONE:begin
         rvalid_o = 1;
         ready_o = 0;
-        rows_nt = rows;
         next =(rvalid_o && rready_i) ? IDLE : DONE;
     end
     default: begin
         ready_o = 1;
         rvalid_o = 0;
         next = ready_o & valid_i ? REMAPPING: IDLE;
-        rows_nt = 0;
     end
 endcase
 
@@ -91,7 +85,13 @@ always_ff@(posedge clock, negedge nreset)begin
             output_data[rows][2] <=remapping_out_data02;
             output_data[rows][3] <=remapping_out_data03;
         end
-        rows <= rows_nt;
+        if(current == REMAPPING)begin
+            rows <= rows +1;
+        end else if(current == DONE)begin
+            rows <= rows;
+        end else begin
+            rows <= 0;
+        end
     end
 end
 

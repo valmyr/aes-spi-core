@@ -38,7 +38,6 @@ typedef enum logic [2:0] {
 state_t current, next;
 
 logic [3:0]counter_word;
-logic [3:0]next_counter_word;
 logic [31:0] subword,rotword, word_w3_old,word_w_i_old,word_w_i_new;
 assign rcon_rounds_rom = {
     32'h01,32'h02,32'h04,32'h08,32'h10,32'h20,32'h40,32'h80,32'h1b,32'h36
@@ -49,16 +48,14 @@ always_ff@(posedge clock, negedge nreset)begin
         counter_word <=0;
         new_key_matrix <= {default:0};
         iteration_next <=0;
-        rotword <= 0;
+        //rotword <= 0;
     end else begin
         case(current)
             ROTWORD:begin
             // deslocamento com composição de xor's
                 {<<8{new_key_matrix[0]}} <= {subword[7:0],subword[31:8]} ^ rcon_round ^ word_w3_old; 
               //  rotword <= {subword[23:0],subword[31:24]};
-                rotword <= {subword[7:0],subword[31:8]};
-
-                
+              //  rotword <= {subword[7:0],subword[31:8]};
             end
             NEXT_WORD:begin
                 {<<8{new_key_matrix[(counter_word+1)]}} <= word_w_i_old ^ word_w_i_new;
@@ -95,7 +92,6 @@ always_comb case(current)
             next = ready_o && valid_i ? SUBWORD: IDLE;
             ut_subbytes_valid_i =0;
             ut_subbytes_rready_i =0;
-            next_counter_word = 0;
         end
         SUBWORD:begin
             ready_o = 0;
@@ -103,7 +99,6 @@ always_comb case(current)
             ut_subbytes_valid_i =1;
             ut_subbytes_rready_i =0;
             next = ut_subbytes_rvalid_o ?  ROTWORD: SUBWORD;
-            next_counter_word = 0;
 
         end
         ROTWORD:begin
@@ -112,7 +107,6 @@ always_comb case(current)
             ut_subbytes_valid_i =0;
             ut_subbytes_rready_i =1;
             next = NEXT_WORD;
-            next_counter_word = 0;
 
         end
         NEXT_WORD:begin
@@ -120,8 +114,7 @@ always_comb case(current)
             rvalid_o = 0;
             ut_subbytes_valid_i =0;
             ut_subbytes_rready_i =0;
-            next = counter_word < 2? NEXT_WORD: DONE;
-            next_counter_word =  counter_word+1;
+            next = (counter_word < 2) ? NEXT_WORD: DONE;
 
         end
         DONE:begin
@@ -130,7 +123,6 @@ always_comb case(current)
             next = rvalid_o && rready_i ? IDLE : DONE;
             ut_subbytes_valid_i =0;
             ut_subbytes_rready_i =0;
-            next_counter_word = 0;
             
         end
         default:begin
@@ -139,18 +131,14 @@ always_comb case(current)
             next = IDLE;
             ut_subbytes_valid_i =0;
             ut_subbytes_rready_i =0;
-            next_counter_word = 0;
 
         end
 endcase
     
 
-
-
-
 sub_bytes ut_subbytes(
-    .clock(ut_subbytes_clock),
-    .nreset(ut_subbytes_nreset),
+    .clock(clock),
+    .nreset(nreset),
     .input_data(ut_subbytes_input_data),
     .output_data(ut_subbytes_output_data),
     .valid_i(ut_subbytes_valid_i),
@@ -172,8 +160,6 @@ matrix2vec #(.MATRIX_LEN(4))matrix2vec_flatten1(
     .data_out(key_next)
 );
 assign ut_subbytes_input_data = old_key_matrix;
-assign ut_subbytes_clock = clock;
-assign ut_subbytes_nreset = nreset;
 assign word_w3_old = {<<8{ut_subbytes_input_data[0]}} ;
 
 assign word_w_i_old = {<<8{ut_subbytes_input_data[counter_word+1]}} ;

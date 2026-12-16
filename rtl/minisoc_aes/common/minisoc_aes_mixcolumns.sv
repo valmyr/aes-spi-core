@@ -5,6 +5,7 @@ module mix_columns#(parameter STAGES_XTIMES_SERIAL = 2, STAGES_XTIMES_PARALLEL =
     input  logic [7:0]  gf_input_data[0:STAGES_XTIMES_PARALLEL-1][0:STAGES_XTIMES_PARALLEL-1],
     input  logic [7:0]  op_input_data[0:STAGES_XTIMES_PARALLEL-1][0:STAGES_XTIMES_PARALLEL-1], 
     output logic [7:0]  fg_output_data[0:STAGES_XTIMES_PARALLEL-1][0:STAGES_XTIMES_PARALLEL-1],
+    output logic [7:0]  fg_output_data_transposed[0:STAGES_XTIMES_PARALLEL-1][0:STAGES_XTIMES_PARALLEL-1],
     output logic [127:0]fg_output_data_flatten,
     input   logic       valid_i,
     output  logic       ready_o ,
@@ -16,7 +17,7 @@ logic [2:0] counter_nt;
 
 logic [7:0]  op_input_data_intern[0:STAGES_XTIMES_PARALLEL-1];
 logic [7:0]  fg_output_data_intern[0:STAGES_XTIMES_PARALLEL-1];
-logic [7:0]  fg_output_data_transposed[0:STAGES_XTIMES_PARALLEL-1][0:STAGES_XTIMES_PARALLEL-1];
+//logic [7:0]  fg_output_data_transposed[0:STAGES_XTIMES_PARALLEL-1][0:STAGES_XTIMES_PARALLEL-1];
 logic [7:0]  op_input_data_intern_transposed[0:STAGES_XTIMES_PARALLEL-1][0:STAGES_XTIMES_PARALLEL-1];
 
 
