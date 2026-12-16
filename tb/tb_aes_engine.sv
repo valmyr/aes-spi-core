@@ -31,12 +31,9 @@ logic [127:0] dut_data;
 logic         dut_valid_i;
 logic         dut_rready_i;
 
-assign #2ns dut_key      = key;
-assign #2ns dut_data     = data;
-assign #2ns dut_valid_i  = tb_aes_core_valid_i;
-assign #2ns dut_rready_i = tb_aes_core_rready_i;
 
-
+logic         dut_decrypt_valid_i;
+logic         dut_decrypt_rready_i;
 
 
 
@@ -56,20 +53,31 @@ logic [127:0] tb_aes_engine_encrypt_data_input;
 logic [127:0] tb_aes_engine_encrypt_key_input;
 logic [127:0] tb_aes_engine_encrypt_data_output;
 
+assign #2ns dut_key      = key;
+assign #2ns dut_data     = data;
+assign #2ns dut_valid_i  = tb_aes_engine_encrypt_valid_i;
+assign #2ns dut_rready_i = tb_aes_engine_encrypt_rready_i;
+assign #2ns dut_decrypt_valid_i =tb_aes_engine_decrypt_valid_i ;
+assign #2ns dut_decrypt_rready_i =tb_aes_engine_decrypt_rready_i;
+
+assign #2ns tb_aes_engine_encrypt_key_input  = key;
+assign #2ns tb_aes_engine_decrypt_key_input  = key;
+assign #2ns tb_aes_engine_encrypt_data_input = data;
+assign  tb_aes_engine_decrypt_data_input =  tb_aes_engine_encrypt_data_output;
 minisoc_aes_engine engine_aes_ut(
     .clock(clock),
     .nreset(nreset),
         //encrypt
-    .aes_engine_encrypt_valid_i(tb_aes_engine_encrypt_valid_i),
-    .aes_engine_encrypt_rready_i(tb_aes_engine_encrypt_rready_i),
+    .aes_engine_encrypt_valid_i(dut_valid_i),
+    .aes_engine_encrypt_rready_i(dut_rready_i),
     .aes_engine_encrypt_ready_o(tb_aes_engine_encrypt_ready_o),
     .aes_engine_encrypt_rvalid_o(tb_aes_engine_encrypt_rvalid_o),
     .aes_engine_encrypt_data_input(tb_aes_engine_encrypt_data_input),
     .aes_engine_encrypt_key_input(tb_aes_engine_encrypt_key_input),
     .aes_engine_encrypt_data_output(tb_aes_engine_encrypt_data_output),
     //decrypt
-    .aes_engine_decrypt_valid_i(tb_aes_engine_decrypt_valid_i),
-    .aes_engine_decrypt_rready_i(tb_aes_engine_decrypt_rready_i),
+    .aes_engine_decrypt_valid_i(dut_decrypt_valid_i),
+    .aes_engine_decrypt_rready_i(dut_decrypt_rready_i),
     .aes_engine_decrypt_ready_o(tb_aes_engine_decrypt_ready_o),
     .aes_engine_decrypt_rvalid_o(tb_aes_engine_decrypt_rvalid_o),
     .aes_engine_decrypt_data_input(tb_aes_engine_decrypt_data_input),
@@ -83,31 +91,26 @@ minisoc_aes_engine engine_aes_ut(
 logic [127*2:0] test_vectors [0:MAX_VECTOR-1];
 
 logic [127:0] tb_aes_engine_encrypt_data_input_reg;
-
+int i = 0;
 initial begin
-	clock = 0;
-	nreset =1;
-    //$readmemh("../tb/aes_vectores_engine.mem", test_vectors);
-
-    $set_toggle_region(tb.engine_aes_ut);
-    $display("Executando tb");
-    for(int i = 0; i < MAX_VECTOR; i++)begin
-        #1test_vectors[i] = {$urandom($time), $urandom($time), $urandom($time), $urandom($time),$urandom($time), $urandom($time), $urandom($time), $urandom($time)};
-
-        $display("%d",test_vectors[i]);
+    for( i = 0; i < MAX_VECTOR; i++)begin
+        #1 test_vectors[i] = {$urandom($time), $urandom($time), $urandom($time), $urandom($time),$urandom($time), $urandom($time), $urandom($time), $urandom($time)};
     end 
+    clock = 0;
+    nreset = 1;
+    $set_toggle_region(tb.engine_aes_ut);
 	// Basic: dump all signals from tb_top downward, all hierarchy
     $fsdbDumpfile("waves.fsdb");
     // Dump multi-dimensional arrays (memories, packed arrays)
      $fsdbDumpMDA();
      $fsdbDumpvars(0, tb);         // 0 = all levels of hierarchy
-    
-    #3.333ns; 
     $toggle_start();
-
-
+    #4
     @(negedge clock) nreset = 0;
     @(negedge clock) nreset = 1;
+    $display("Executando tb");
+    $display("\033[31mLoaded %0d vectors\033[0m", MAX_VECTOR);
+
 	if(cnt == MAX_VECTOR-1) begin 
         $display("finalizando tb");
         $toggle_stop();
@@ -126,7 +129,7 @@ logic tb_aes_core_rready_i_reg;
 
 
 
-always #3.333ns clock = ~clock;
+always #4ns clock = ~clock;
 
 assign {data, key} = test_vectors[cnt];
 //assign data = test_vectors[cnt];
@@ -210,21 +213,18 @@ always_comb begin
         end
     endcase
 end
-
+logic [31:0] faild;
 
 always_ff@(posedge clock, negedge nreset)begin
     if(!nreset)begin
         current <= ACK_START_ENCRYPT;
         cnt <=0;
         tb_aes_core_rready_i_reg <=0;
-
+        faild <=0;
     end else begin
         current <= next;
 
 
-        if(current ==  CHECK_ENCRYT_AND_DECRYT)begin
-            
-        end
         if(cnt == MAX_VECTOR-1) begin
             $display("finalizando tb");
             $toggle_stop();
@@ -240,9 +240,10 @@ always_ff@(posedge clock, negedge nreset)begin
             
         if (current == CHECK_ENCRYT_AND_DECRYT) begin
             if (tb_aes_engine_encrypt_data_input_reg == tb_aes_engine_decrypt_data_output) begin
-                $display("\[\033[32mPASS\033[0m] (%%)p=%3d/%0d | exp=%h | out=%h", cnt+1, MAX_VECTOR-1, tb_aes_engine_encrypt_data_input_reg, tb_aes_engine_decrypt_data_output);
+                $display("\[\033[32mPASS\033[0m] (%%)p=%3d/%0d | exp=%h | out=%h    | [\033[31mFAILED_CASE\033[0m=%d]", cnt+1, MAX_VECTOR-1, tb_aes_engine_encrypt_data_input_reg, tb_aes_engine_decrypt_data_output,faild);
             end else begin
-                $display("[\033[31mFAIL\033[0m] (%%)p=%3d/%0d | exp=%h | out=%h", cnt+1, MAX_VECTOR-1, tb_aes_engine_encrypt_data_input_reg, tb_aes_engine_decrypt_data_output);
+                $display("[\033[31mFAIL\033[0m] (%%)p=%3d/%0d | exp=%h | out=%h  | [\033[31mFAILED_CASE\033[0m=%d]", cnt+1, MAX_VECTOR-1, tb_aes_engine_encrypt_data_input_reg, tb_aes_engine_decrypt_data_output,faild);
+                faild <=faild+1;
             end
             cnt <= cnt+1;
         end
@@ -252,8 +253,4 @@ end
 
 
 
-assign tb_aes_engine_encrypt_key_input = key;
-assign tb_aes_engine_decrypt_key_input = key;
-assign tb_aes_engine_encrypt_data_input = data;
-assign tb_aes_engine_decrypt_data_input = tb_aes_engine_encrypt_data_output;
 endmodule
