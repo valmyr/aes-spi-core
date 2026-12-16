@@ -80,8 +80,8 @@ always_comb case(current)
         mixcolumns_inv_rready_i = 1;
     end
     KEY_EXPANSION_INV:begin
-        next =  (round_count == 11) && (aes_key_exp_valid_i && aes_decrypt_ready_o) ? ONE_ROUNDKEY_INV: KEY_EXPANSION_INV;
-        aes_decrypt_ready_o = 1;
+        next =  (round_count == 11) && (aes_key_exp_valid_i && aes_key_exp_ready_o) ? ONE_ROUNDKEY_INV: KEY_EXPANSION_INV;
+        aes_decrypt_ready_o = 0;
         aes_decrypt_rvalid_o = 0;
         addroundkey_ena = 0;
         shift_rows_ena = 0;
