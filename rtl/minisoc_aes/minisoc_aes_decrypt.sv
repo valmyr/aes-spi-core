@@ -121,12 +121,24 @@ assign ut_control_unit_mixcolumns_done     = ut_mixcolumns_done;
 
 logic [127:0] ut_addroundkey_data_out0;
 logic [7:0] ut_addroundkey_data_out0_matrix[3:0][3:0];
+logic [127:0] aes_decrypt_data_input_reg;
+logic [127:0] aes_decrypt_key_input_reg;
 
+always_ff@(posedge clock, negedge nreset)begin
+    if(!nreset)begin
+        aes_decrypt_data_input_reg <= 0;
+    end else begin
+        if(aes_decrypt_valid_i && aes_decrypt_ready_o)begin
+            aes_decrypt_data_input_reg <= aes_decrypt_data_input;
+            aes_decrypt_key_input_reg <= aes_decrypt_key_input;
+        end
+    end
+end
 add_round_key ut_addroundkey0(
     .clock(clock),
     .nreset(nreset),
     .ena(ut_addroundkey_ena && ut_control_unit_round_count_readmem == 10),
-    .data_in(aes_decrypt_data_input),
+    .data_in(aes_decrypt_data_input_reg),
     .key(ut_addroundkey_key),
     .data_out(ut_addroundkey_data_out0)
 );
@@ -214,7 +226,7 @@ always_ff@(posedge clock, negedge nreset)begin
         aes_decrypt_data_output <= 0;
     end else begin
         //aes_decrypt_data_output <= ut_addroundkey_data_out;
-        aes_decrypt_data_output <= (aes_decrypt_rvalid_o && aes_decrypt_rready_i) ? ut_addroundkey_data_out: 0;
+        aes_decrypt_data_output <= (aes_decrypt_rvalid_o && aes_decrypt_rready_i) ? ut_addroundkey_data_out: aes_decrypt_data_output;
         if(aes_decrypt_valid_i && aes_decrypt_ready_o)begin
             ut_aes_key_exp_key_current <=  aes_decrypt_key_input;
         end else if(ut_aes_key_exp_rvalid_o && ut_aes_key_exp_rready_i)

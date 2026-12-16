@@ -13,6 +13,10 @@ module minisoc_aes_encrypt(
 localparam MATRIX_LEN = 4;
 //ShiftRows Rotacional...
 
+
+logic [127:0] aes_encrypt_data_input_reg;
+logic [127:0] aes_encrypt_key_input_reg;
+
 logic [7:0] ut_shiftrows_input_data[0:3][0:3];
 logic [7:0] ut_shiftrows_output_data[0:3][0:3];
 logic [127:0] ut_shiftrows_output_data_flatten;
@@ -121,10 +125,21 @@ matrix2vec #(.MATRIX_LEN(MATRIX_LEN))matrix2vec_flatten0(
     .data_out(ut_shiftrows_output_data_flatten)
 );
 
+always_ff@(posedge clock, negedge nreset)begin
+    if(!nreset)begin
+        aes_encrypt_data_input_reg <= 0;
+        aes_encrypt_key_input_reg <= 0;
+    end else begin
+        if(aes_encrypt_valid_i && aes_encrypt_ready_o)begin
+            aes_encrypt_data_input_reg <= aes_encrypt_data_input;
+            aes_encrypt_key_input_reg <= aes_encrypt_key_input;
+        end
+    end
+end 
 
 always_comb begin
     if(ut_control_unit_round_count == 0)
-        ut_addroundkey_data_in = aes_encrypt_data_input;
+        ut_addroundkey_data_in = aes_encrypt_data_input_reg;
     else if(ut_control_unit_round_count == 10)
         ut_addroundkey_data_in = ut_shiftrows_output_data_flatten;
     else
@@ -211,7 +226,7 @@ always_ff@(posedge clock, negedge nreset)begin
         aes_encrypt_data_output <= 0;
     end else begin
         //aes_encrypt_data_output <= ut_addroundkey_data_out;
-        aes_encrypt_data_output <= (aes_encrypt_rvalid_o && aes_encrypt_rready_i) ? ut_addroundkey_data_out: 0;
+        aes_encrypt_data_output <= (aes_encrypt_rvalid_o && aes_encrypt_rready_i) ? ut_addroundkey_data_out: aes_encrypt_data_output;
         if(ut_control_unit_shift_rows_ena)
             if((ut_control_unit_round_count == 0))
                 ut_aes_key_exp_key_current <=  ut_addroundkey_key;  
@@ -221,7 +236,7 @@ always_ff@(posedge clock, negedge nreset)begin
 end
 
 
-assign  ut_addroundkey_key = (ut_control_unit_round_count == 0) ? aes_encrypt_key_input : ut_aes_key_exp_key_next;
+assign  ut_addroundkey_key = (ut_control_unit_round_count == 0) ? aes_encrypt_key_input_reg : ut_aes_key_exp_key_next;
 assign ut_aes_key_exp_iteration_current = ut_control_unit_round_count;
 aes_key_exp ut_aes_key_exp(
    .clock(clock),
