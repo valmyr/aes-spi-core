@@ -27,7 +27,7 @@ minisoc_aes_encrypt aes_encrypt(
     .aes_encrypt_valid_i(aes_engine_encrypt_valid_i),
     .aes_encrypt_ready_o(aes_engine_encrypt_ready_o),
     .aes_encrypt_rvalid_o(aes_engine_encrypt_rvalid_o),
-    .aes_encrypt_rvalid_o(aes_engine_encrypt_rvalid_o)
+    .aes_encrypt_rready_i(aes_engine_encrypt_ready_o)
 );
 
 minisoc_aes_decrypt aes_decrypt(
