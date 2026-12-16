@@ -1,0 +1,65 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : minisoc_aes_engine
+Version: X-2025.06-SP2
+Date   : Tue Dec 15 14:50:06 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: aes_decrypt/clock_r_REG3968_S7
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: aes_decrypt/ut_mixcolumns/genblk1[3].gf_256_ut/clock_r_REG48_S27
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_aes_engine 70000                 saed32rvt_tt1p05v25c
+  minisoc_aes_decrypt
+                     70000                 saed32rvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  aes_decrypt/clock_r_REG3968_S7/CLK (DFFASX1_RVT)        0.00 #     0.00 r
+  aes_decrypt/clock_r_REG3968_S7/Q (DFFASX1_RVT)          0.10       0.10 f
+  aes_decrypt/U347/Y (INVX0_RVT)                          0.17       0.27 r
+  aes_decrypt/U348/Y (INVX0_RVT)                          0.23       0.50 f
+  aes_decrypt/U444/Y (AO22X1_RVT)                         0.29       0.79 f
+  aes_decrypt/U421/Y (NOR4X1_RVT)                         0.17       0.96 r
+  aes_decrypt/U3112/Y (NAND2X0_RVT)                       0.11       1.08 f
+  aes_decrypt/U3113/SO (HADDX1_RVT)                       0.25       1.32 r
+  aes_decrypt/U196/Y (AO22X1_RVT)                         0.14       1.47 r
+  aes_decrypt/U446/Y (AO22X1_RVT)                         0.17       1.64 r
+  aes_decrypt/U459/Y (AO22X1_RVT)                         0.14       1.78 r
+  aes_decrypt/ut_mixcolumns/gf_input_data[3][0][3] (mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4)
+                                                          0.00       1.78 r
+  aes_decrypt/ut_mixcolumns/genblk1[3].gf_256_ut/clock_r_REG48_S27/D (DFFARX1_RVT)
+                                                          0.10       1.88 r
+  data arrival time                                                  1.88
+
+  clock clock (rise edge)                                 2.00       2.00
+  clock network delay (ideal)                             0.00       2.00
+  clock uncertainty                                      -0.09       1.91
+  aes_decrypt/ut_mixcolumns/genblk1[3].gf_256_ut/clock_r_REG48_S27/CLK (DFFARX1_RVT)
+                                                          0.00       1.91 r
+  library setup time                                     -0.03       1.88
+  data required time                                                 1.88
+  --------------------------------------------------------------------------
+  data required time                                                 1.88
+  data arrival time                                                 -1.88
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

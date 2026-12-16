@@ -1,0 +1,28 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : minisoc_aes_engine
+Version: X-2025.06-SP2
+Date   : Tue Dec 15 14:50:06 2026
+****************************************
+
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   aes_decrypt/n13644           8.00           8.58          -0.58  (VIOLATED)
+   aes_decrypt/n12409           8.00           8.33          -0.33  (VIOLATED)
+   aes_decrypt/n13752           8.00           8.17          -0.17  (VIOLATED)
+   aes_decrypt/n13758           8.00           8.17          -0.17  (VIOLATED)
+   aes_decrypt/n12474           8.00           8.08          -0.08  (VIOLATED)
+   aes_decrypt/ut_subbytes/n5466
+                                8.00           8.04          -0.04  (VIOLATED)
+   aes_decrypt/n12408           8.00           8.01          -0.01  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      7                  -1.38  
+
+1

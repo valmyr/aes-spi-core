@@ -1,0 +1,49 @@
+ 
+****************************************
+Report : area
+Design : aes_core
+Version: X-2025.06-SP2
+Date   : Tue Dec 15 11:15:08 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Warning: Design 'aes_core' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /home/valmir.silva/aes-spi-core/lib/saed32rvt_tt1p05v25c.db)
+
+Number of ports:                         1839
+Number of nets:                         10993
+Number of cells:                         9702
+Number of combinational cells:           6261
+Number of sequential cells:              1807
+Number of macros/black boxes:               0
+Number of buf/inv:                        589
+Number of references:                      25
+
+Combinational area:              14246.550331
+Buf/Inv area:                      876.288525
+Noncombinational area:           13526.560357
+Macro/Black Box area:                0.000000
+Net Interconnect area:            9824.518455
+
+Total cell area:                 27773.110687
+Total area:                      37597.629142
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ------------------------------ 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
+                                  Total       Total    national    national    boxes   Design
+--------------------------------  ----------  -------  ----------  ----------  ------  ---------------------------------------------------------
+aes_core                          27773.1107    100.0   3025.0761   4141.5306  0.0000  aes_core
+ut_aes_key_exp                     7584.9277     27.3   1001.8357   1331.2063  0.0000  aes_key_exp
+ut_aes_key_exp/ut_subbytes         5251.8858     18.9   3848.5026   1403.3832  0.0000  sub_bytes_0
+ut_mixcolumns                      4060.7128     14.6   1725.6377   2335.0751  0.0000  mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4
+ut_subbytes                        8960.8634     32.3   4645.4982   4315.3652  0.0000  sub_bytes_1
+--------------------------------  ----------  -------  ----------  ----------  ------  ---------------------------------------------------------
+Total                                                  14246.5503  13526.5604  0.0000
+
+1

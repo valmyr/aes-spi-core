@@ -1,0 +1,23 @@
+ 
+****************************************
+Report : disable_timing
+Design : minisoc_aes_encrypt
+Version: X-2025.06-SP2
+Date   : Wed Dec 16 01:13:08 2026
+****************************************
+
+
+
+Flags:       c  case-analysis
+             f  false net arc
+             C  Conditional arc
+             l  loop breaking
+             u  user-defined
+             m  modes
+
+
+  Cell or Port        From        To             Sense               Flag
+--------------------------------------------------------------------------------
+
+
+1

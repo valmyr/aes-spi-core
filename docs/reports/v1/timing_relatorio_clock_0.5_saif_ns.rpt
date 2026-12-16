@@ -1,0 +1,63 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : minisoc_aes_encrypt
+Version: X-2025.06-SP2
+Date   : Tue Dec 15 14:25:22 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: ut_subbytes/clock_r_REG73_S15
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: ut_subbytes/clock_r_REG432_S3
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_aes_encrypt
+                     35000                 saed32rvt_tt1p05v25c
+  sub_bytes_1        16000                 saed32rvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  ut_subbytes/clock_r_REG73_S15/CLK (DFFARX1_RVT)         0.00 #     0.00 r
+  ut_subbytes/clock_r_REG73_S15/QN (DFFARX1_RVT)          0.07       0.07 r
+  ut_subbytes/U1025/Y (NBUFFX4_RVT)                       0.06       0.13 r
+  ut_subbytes/U1621/Y (OR2X2_RVT)                         0.10       0.23 r
+  ut_subbytes/U1655/Y (INVX1_RVT)                         0.07       0.30 f
+  ut_subbytes/U1127/Y (NOR2X0_RVT)                        0.07       0.37 r
+  ut_subbytes/U890/Y (OA21X1_RVT)                         0.05       0.43 r
+  ut_subbytes/U995/Y (OR2X1_RVT)                          0.04       0.47 r
+  ut_subbytes/U1659/Y (AO21X1_RVT)                        0.04       0.50 r
+  ut_subbytes/U847/Y (NOR4X1_RVT)                         0.06       0.57 f
+  ut_subbytes/U846/Y (NOR2X0_RVT)                         0.05       0.62 r
+  ut_subbytes/U882/Y (AO21X1_RVT)                         0.04       0.66 r
+  ut_subbytes/U881/Y (OR3X1_RVT)                          0.05       0.70 r
+  ut_subbytes/clock_r_REG432_S3/D (DFFARX1_RVT)           0.01       0.72 r
+  data arrival time                                                  0.72
+
+  clock clock (rise edge)                                 0.50       0.50
+  clock network delay (ideal)                             0.00       0.50
+  clock uncertainty                                      -0.09       0.41
+  ut_subbytes/clock_r_REG432_S3/CLK (DFFARX1_RVT)         0.00       0.41 r
+  library setup time                                     -0.03       0.38
+  data required time                                                 0.38
+  --------------------------------------------------------------------------
+  data required time                                                 0.38
+  data arrival time                                                 -0.72
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.33
+
+
+1

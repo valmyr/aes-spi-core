@@ -4,7 +4,7 @@ Report : power
         -analysis_effort low
 Design : aes_core
 Version: X-2025.06-SP2
-Date   : Wed Dec  2 00:08:19 2026
+Date   : Tue Dec 15 11:20:53 2026
 ****************************************
 
 
@@ -19,7 +19,7 @@ Wire Load Model Mode: enclosed
 Design        Wire Load Model            Library
 ------------------------------------------------
 aes_core               35000             saed32rvt_tt1p05v25c
-sub_bytes_1            8000              saed32rvt_tt1p05v25c
+sub_bytes_1            16000             saed32rvt_tt1p05v25c
 mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4
                        8000              saed32rvt_tt1p05v25c
 aes_key_exp            8000              saed32rvt_tt1p05v25c
@@ -40,12 +40,12 @@ Attributes
 i - Including register clock pin internal power
 
 
-  Cell Internal Power  =   6.3762 mW   (98%)
-  Net Switching Power  = 146.2627 uW    (2%)
+  Cell Internal Power  =   3.7036 mW   (99%)
+  Net Switching Power  =  35.7375 uW    (1%)
                          ---------
-Total Dynamic Power    =   6.5225 mW  (100%)
+Total Dynamic Power    =   3.7393 mW  (100%)
 
-Cell Leakage Power     =   2.3402 mW
+Cell Leakage Power     =   2.9590 mW
 
 
                  Internal         Switching           Leakage            Total
@@ -54,10 +54,10 @@ Power Group      Power            Power               Power              Power  
 io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
 black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
-clock_network  6.1422e+03            0.0000            0.0000        6.1422e+03  (  69.30%)  i
-register          27.7827           13.0178        1.2594e+09        1.3002e+03  (  14.67%)
+clock_network  3.6419e+03            0.0000            0.0000        3.6419e+03  (  54.37%)  i
+register           4.6965            7.2695        1.8401e+09        1.8521e+03  (  27.65%)
 sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
-combinational    206.2952          133.2449        1.0807e+09        1.4203e+03  (  16.03%)
+combinational     57.0083           28.4680        1.1189e+09        1.2044e+03  (  17.98%)
 --------------------------------------------------------------------------------------------------
-Total          6.3762e+03 uW       146.2627 uW     2.3402e+09 pW     8.8627e+03 uW
+Total          3.7036e+03 uW        35.7375 uW     2.9590e+09 pW     6.6983e+03 uW
 1

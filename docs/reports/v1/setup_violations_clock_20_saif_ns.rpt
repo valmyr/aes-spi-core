@@ -1,0 +1,21 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : aes_core
+Version: X-2025.06-SP2
+Date   : Tue Dec 15 10:36:40 2026
+****************************************
+
+
+   max_capacitance
+
+                             Required        Actual
+   Net                      Capacitance    Capacitance       Slack
+   -----------------------------------------------------------------
+   n1562                       16.00          17.00          -1.00  (VIOLATED)
+
+   -----------------------------------------------------------------
+   Total                      1                  -1.00  
+
+1

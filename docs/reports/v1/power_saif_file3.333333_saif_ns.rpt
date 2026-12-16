@@ -1,0 +1,104 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: There is no defined clock in the design. (PWR-80)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : minisoc_aes_encrypt
+Version: X-2025.06-SP2
+Date   : Tue Dec 15 13:19:52 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /home/valmir.silva/aes-spi-core/lib/saed32rvt_tt1p05v25c.db)
+
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+minisoc_aes_encrypt    35000             saed32rvt_tt1p05v25c
+add_round_key          8000              saed32rvt_tt1p05v25c
+vec2matrix_MATRIX_LEN4_1
+                       ForQA             saed32rvt_tt1p05v25c
+sub_bytes_1            16000             saed32rvt_tt1p05v25c
+shift_rows_MATRIX_LEN4 8000              saed32rvt_tt1p05v25c
+mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4
+                       8000              saed32rvt_tt1p05v25c
+aes_key_exp            8000              saed32rvt_tt1p05v25c
+minisoc_aes_control_encrypt_unit
+                       8000              saed32rvt_tt1p05v25c
+gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_3
+                       8000              saed32rvt_tt1p05v25c
+gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_2
+                       8000              saed32rvt_tt1p05v25c
+gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_1
+                       8000              saed32rvt_tt1p05v25c
+gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_0
+                       8000              saed32rvt_tt1p05v25c
+matrix2vec_MATRIX_LEN4_1
+                       ForQA             saed32rvt_tt1p05v25c
+sub_bytes_0            8000              saed32rvt_tt1p05v25c
+xtimes_111             ForQA             saed32rvt_tt1p05v25c
+xtimes_104             ForQA             saed32rvt_tt1p05v25c
+xtimes_97              ForQA             saed32rvt_tt1p05v25c
+xtimes_90              ForQA             saed32rvt_tt1p05v25c
+xtimes_83              ForQA             saed32rvt_tt1p05v25c
+xtimes_76              ForQA             saed32rvt_tt1p05v25c
+xtimes_69              ForQA             saed32rvt_tt1p05v25c
+xtimes_62              ForQA             saed32rvt_tt1p05v25c
+xtimes_55              ForQA             saed32rvt_tt1p05v25c
+xtimes_48              ForQA             saed32rvt_tt1p05v25c
+xtimes_41              ForQA             saed32rvt_tt1p05v25c
+xtimes_34              ForQA             saed32rvt_tt1p05v25c
+xtimes_27              ForQA             saed32rvt_tt1p05v25c
+xtimes_20              ForQA             saed32rvt_tt1p05v25c
+xtimes_13              ForQA             saed32rvt_tt1p05v25c
+xtimes_6               ForQA             saed32rvt_tt1p05v25c
+matrix2vec_MATRIX_LEN4_0
+                       ForQA             saed32rvt_tt1p05v25c
+vec2matrix_MATRIX_LEN4_0
+                       ForQA             saed32rvt_tt1p05v25c
+
+
+Global Operating Voltage = 1.05 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  = 751.2291 uW   (92%)
+  Net Switching Power  =  65.3345 uW    (8%)
+                         ---------
+Total Dynamic Power    = 816.5636 uW  (100%)
+
+Cell Leakage Power     =   2.7102 mW
+
+Information: report_power power group summary does not include estimated clock tree power. (PWR-789)
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)  i
+register           0.0000            0.0000            0.0000            0.0000  (   0.00%)
+sequential       630.7932            8.4791        1.7159e+09        2.3552e+03  (  66.78%)
+combinational    120.4350           56.8554        9.9425e+08        1.1715e+03  (  33.22%)
+--------------------------------------------------------------------------------------------------
+Total            751.2282 uW        65.3345 uW     2.7102e+09 pW     3.5267e+03 uW
+1

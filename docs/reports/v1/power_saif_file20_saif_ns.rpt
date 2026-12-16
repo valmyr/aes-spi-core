@@ -1,0 +1,201 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: There is no defined clock in the design. (PWR-80)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : aes_core
+Version: X-2025.06-SP2
+Date   : Tue Dec 15 10:36:07 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /home/valmir.silva/aes-spi-core/lib/saed32rvt_tt1p05v25c.db)
+
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+aes_core               35000             saed32rvt_tt1p05v25c
+add_round_key          8000              saed32rvt_tt1p05v25c
+vec2matrix_MATRIX_LEN4_1
+                       ForQA             saed32rvt_tt1p05v25c
+sub_bytes_1            16000             saed32rvt_tt1p05v25c
+shift_rows_MATRIX_LEN4 8000              saed32rvt_tt1p05v25c
+mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4
+                       8000              saed32rvt_tt1p05v25c
+aes_key_exp            8000              saed32rvt_tt1p05v25c
+aes_control_unit       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_aes_core_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_add_round_key_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_1
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_2
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_3
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_4
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_5
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_6
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_7
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_8
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_9
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_10
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_11
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_1_12
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_shift_rows_MATRIX_LEN4_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_shift_rows_MATRIX_LEN4_1
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_shift_rows_MATRIX_LEN4_2
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_shift_rows_MATRIX_LEN4_3
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_shift_rows_MATRIX_LEN4_4
+                       ForQA             saed32rvt_tt1p05v25c
+gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_3
+                       8000              saed32rvt_tt1p05v25c
+gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_2
+                       8000              saed32rvt_tt1p05v25c
+gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_1
+                       8000              saed32rvt_tt1p05v25c
+gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_0
+                       8000              saed32rvt_tt1p05v25c
+matrix2vec_MATRIX_LEN4_1
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_1
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_2
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_3
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_4
+                       ForQA             saed32rvt_tt1p05v25c
+sub_bytes_0            8000              saed32rvt_tt1p05v25c
+vec2matrix_MATRIX_LEN4_0
+                       ForQA             saed32rvt_tt1p05v25c
+matrix2vec_MATRIX_LEN4_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_aes_key_exp_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_aes_key_exp_1
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_aes_key_exp_2
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_aes_key_exp_3
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_aes_key_exp_4
+                       ForQA             saed32rvt_tt1p05v25c
+xtimes_111             ForQA             saed32rvt_tt1p05v25c
+xtimes_104             ForQA             saed32rvt_tt1p05v25c
+xtimes_97              ForQA             saed32rvt_tt1p05v25c
+xtimes_90              ForQA             saed32rvt_tt1p05v25c
+xtimes_83              ForQA             saed32rvt_tt1p05v25c
+xtimes_76              ForQA             saed32rvt_tt1p05v25c
+xtimes_69              ForQA             saed32rvt_tt1p05v25c
+xtimes_62              ForQA             saed32rvt_tt1p05v25c
+xtimes_55              ForQA             saed32rvt_tt1p05v25c
+xtimes_48              ForQA             saed32rvt_tt1p05v25c
+xtimes_41              ForQA             saed32rvt_tt1p05v25c
+xtimes_34              ForQA             saed32rvt_tt1p05v25c
+xtimes_27              ForQA             saed32rvt_tt1p05v25c
+xtimes_20              ForQA             saed32rvt_tt1p05v25c
+xtimes_13              ForQA             saed32rvt_tt1p05v25c
+xtimes_6               ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_0_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_0_1
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_sub_bytes_0_2
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_111_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_104_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_97_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_90_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_83_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_76_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_69_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_62_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_55_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_48_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_41_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_34_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_27_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_20_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_13_0
+                       ForQA             saed32rvt_tt1p05v25c
+SNPS_CLOCK_GATE_HIGH_xtimes_6_0
+                       ForQA             saed32rvt_tt1p05v25c
+
+
+Global Operating Voltage = 1.05 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  = 219.4977 uW   (83%)
+  Net Switching Power  =  44.0426 uW   (17%)
+                         ---------
+Total Dynamic Power    = 263.5403 uW  (100%)
+
+Cell Leakage Power     =   3.4788 mW
+
+Information: report_power power group summary does not include estimated clock tree power. (PWR-789)
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.0000            0.0000            0.0000            0.0000  (   0.00%)  i
+register           0.0000            0.0000            0.0000            0.0000  (   0.00%)
+sequential       103.3942            4.2268        2.4338e+09        2.5415e+03  (  67.91%)
+combinational    116.1027           39.8158        1.0449e+09        1.2009e+03  (  32.09%)
+--------------------------------------------------------------------------------------------------
+Total            219.4969 uW        44.0426 uW     3.4788e+09 pW     3.7423e+03 uW
+1

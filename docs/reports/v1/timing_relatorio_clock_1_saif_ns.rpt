@@ -1,0 +1,65 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : aes_core
+Version: X-2025.06-SP2
+Date   : Tue Dec 15 11:25:04 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: ut_aes_key_exp/ut_subbytes/clock_r_REG1500_S2
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: ut_aes_key_exp/ut_subbytes/clock_r_REG1342_S3
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  aes_core           35000                 saed32rvt_tt1p05v25c
+  sub_bytes_0        8000                  saed32rvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                                 0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  ut_aes_key_exp/ut_subbytes/clock_r_REG1500_S2/CLK (DFFASX1_RVT)
+                                                          0.00 #     0.00 r
+  ut_aes_key_exp/ut_subbytes/clock_r_REG1500_S2/Q (DFFASX1_RVT)
+                                                          0.10       0.10 r
+  ut_aes_key_exp/ut_subbytes/U415/Y (NAND2X4_RVT)         0.07       0.17 f
+  ut_aes_key_exp/ut_subbytes/U868/Y (INVX2_RVT)           0.11       0.28 r
+  ut_aes_key_exp/ut_subbytes/U508/Y (NAND2X0_RVT)         0.10       0.38 f
+  ut_aes_key_exp/ut_subbytes/U1675/Y (OA22X1_RVT)         0.08       0.45 f
+  ut_aes_key_exp/ut_subbytes/U1676/Y (AND2X1_RVT)         0.05       0.50 f
+  ut_aes_key_exp/ut_subbytes/U1678/Y (AND2X1_RVT)         0.04       0.54 f
+  ut_aes_key_exp/ut_subbytes/U1679/Y (OA21X1_RVT)         0.04       0.58 f
+  ut_aes_key_exp/ut_subbytes/U516/Y (OA22X1_RVT)          0.06       0.64 f
+  ut_aes_key_exp/ut_subbytes/U1694/Y (NAND4X0_RVT)        0.04       0.68 r
+  ut_aes_key_exp/ut_subbytes/U1710/Y (AO222X1_RVT)        0.09       0.77 r
+  ut_aes_key_exp/ut_subbytes/clock_r_REG1342_S3/D (DFFASRX1_RVT)
+                                                          0.01       0.78 r
+  data arrival time                                                  0.78
+
+  clock clock (rise edge)                                 1.00       1.00
+  clock network delay (ideal)                             0.00       1.00
+  clock uncertainty                                      -0.18       0.82
+  ut_aes_key_exp/ut_subbytes/clock_r_REG1342_S3/CLK (DFFASRX1_RVT)
+                                                          0.00       0.82 r
+  library setup time                                     -0.04       0.78
+  data required time                                                 0.78
+  --------------------------------------------------------------------------
+  data required time                                                 0.78
+  data arrival time                                                 -0.78
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+1

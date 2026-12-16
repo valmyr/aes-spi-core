@@ -1,0 +1,48 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 1
+Design : minisoc_aes_encrypt
+Version: X-2025.06-SP2
+Date   : Wed Dec 16 01:13:07 2026
+****************************************
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: clock_r_REG441_S36
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: aes_encrypt_data_output[0]
+            (output port clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_aes_encrypt
+                     35000                 saed32rvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                               0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  clock_r_REG441_S36/CLK (DFFARX1_RVT)                  0.0000     0.0000 r
+  clock_r_REG441_S36/Q (DFFARX1_RVT)                    0.0871     0.0871 f
+  aes_encrypt_data_output[0] (out)                      0.0001     0.0872 f
+  data arrival time                                                0.0872
+
+  clock clock (rise edge)                               0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  clock uncertainty                                     0.0400     0.0400
+  output external delay                                 0.0000     0.0400
+  data required time                                               0.0400
+  --------------------------------------------------------------------------
+  data required time                                               0.0400
+  data arrival time                                               -0.0872
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.0472
+
+
+1

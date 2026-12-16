@@ -1,0 +1,115 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : constraint
+        -verbose
+        -max_delay
+        -min_delay
+        -max_capacitance
+        -max_fanout
+        -max_transition
+Design : minisoc_aes_decrypt
+Version: X-2025.06-SP2
+Date   : Wed Dec 16 00:58:44 2026
+****************************************
+
+
+  Startpoint: clock_r_REG4168_S1
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: clock_r_REG2771_S8
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_aes_decrypt
+                     70000                 saed32rvt_tt1p05v25c
+
+  Point                                     Incr       Path
+  ------------------------------------------------------------
+  clock clock (rise edge)                 0.0000     0.0000
+  clock network delay (ideal)             0.0000     0.0000
+  clock_r_REG4168_S1/CLK (DFFARX1_RVT)    0.0000     0.0000 r
+  clock_r_REG4168_S1/Q (DFFARX1_RVT)      0.1204     0.1204 f
+  U4273/Y (INVX0_RVT)                     0.3864     0.5068 r
+  U4279/Y (INVX0_RVT)                     0.3150     0.8218 f
+  U5041/Y (INVX0_RVT)                     0.4133     1.2351 r
+  U5042/Y (INVX0_RVT)                     0.4387     1.6738 f
+  U5044/Y (NBUFFX2_RVT)                   0.4613     2.1351 f
+  U3616/Y (INVX0_RVT)                     0.6558     2.7909 r
+  U5106/Y (AO22X1_RVT)                    0.4054     3.1963 r
+  clock_r_REG2771_S8/D (DFFASX1_RVT)      0.1201     3.3164 r
+  data arrival time                                  3.3164
+
+  clock clock (rise edge)                 4.0000     4.0000
+  clock network delay (ideal)             0.0000     4.0000
+  clock uncertainty                      -0.0900     3.9100
+  clock_r_REG2771_S8/CLK (DFFASX1_RVT)    0.0000     3.9100 r
+  library setup time                     -0.0349     3.8751
+  data required time                                 3.8751
+  ------------------------------------------------------------
+  data required time                                 3.8751
+  data arrival time                                 -3.3164
+  ------------------------------------------------------------
+  slack (MET)                                        0.5587
+
+
+  Startpoint: clock_r_REG4102_S2
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: aes_decrypt_ready_o
+            (output port clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_aes_decrypt
+                     70000                 saed32rvt_tt1p05v25c
+
+  Point                                     Incr       Path
+  ------------------------------------------------------------
+  clock clock (rise edge)                 0.0000     0.0000
+  clock network delay (ideal)             0.0000     0.0000
+  clock_r_REG4102_S2/CLK (DFFASX1_RVT)    0.0000     0.0000 r
+  clock_r_REG4102_S2/Q (DFFASX1_RVT)      0.0906     0.0906 r
+  aes_decrypt_ready_o (out)               0.0011     0.0917 r
+  data arrival time                                  0.0917
+
+  clock clock (rise edge)                 0.0000     0.0000
+  clock network delay (ideal)             0.0000     0.0000
+  clock uncertainty                       0.0400     0.0400
+  output external delay                   0.0000     0.0400
+  data required time                                 0.0400
+  ------------------------------------------------------------
+  data required time                                 0.0400
+  data arrival time                                 -0.0917
+  ------------------------------------------------------------
+  slack (MET)                                        0.0517
+
+
+    Net: n11413
+
+    max_transition       0.0574
+  - Transition Time      0.0572
+  ------------------------------
+    Slack                0.0001  (MET)
+
+
+    Net: ut_aes_key_exp/n1403
+
+    max_fanout          16.0000
+  - Fanout              15.9530
+  ------------------------------
+    Slack                0.0470  (MET)
+
+
+    Net: n3623
+
+    max_capacitance      8.0000
+  - Capacitance          7.9973
+  ------------------------------
+    Slack                0.0027  (MET)
+
+
+1
