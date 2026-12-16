@@ -8,7 +8,8 @@ LIB_FILES=../lib/saed32nm.v
 #WAVE_CONFIG =
 #Top do testbench
 TOP ?= tb
-CLK_PERIOD ?= 20
+CLK_PERIOD ?= 20 
+FEATURE ?= minisoc_aes_engine
 
 TB_FILES ?= list_file_tb.lst
 #Passo 0: Criar diretório de simulação
@@ -40,7 +41,7 @@ syntax_gate_level_simulation:
 		 -timescale=1us/1ns		\
 		../syn/impl.v 			\
 		../lib/saed32nm.v		\
-		../tb/tb.sv				\
+		../tb/tb_decrypt.sv				\
 
 #		 ../$(RTL_FILES_IMPL)   \
 #		 ../$(LIB_FILES)	    \
