@@ -1,0 +1,83 @@
+ 
+****************************************
+Report : qor
+Design : minisoc_aes_engine
+Version: X-2025.06-SP2
+Date   : Thu Dec 17 11:28:38 2026
+****************************************
+
+
+  Timing Path Group 'clock'
+  -----------------------------------
+  Levels of Logic:            12.0000
+  Critical Path Length:        3.2667
+  Critical Path Slack:         0.4016
+  Critical Path Clk Period:    4.0000
+  Total Negative Slack:        0.0000
+  No. of Violating Paths:      0.0000
+  Worst Hold Violation:        0.0000
+  Total Hold Violation:        0.0000
+  No. of Hold Violations:      0.0000
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:        266
+  Hierarchical Port Count:      13413
+  Leaf Cell Count:              28896
+  Buf/Inv Cell Count:            2725
+  Buf Cell Count:                1721
+  Inv Cell Count:                1004
+  CT Buf/Inv Cell Count:          494
+  Combinational Cell Count:     22455
+  Sequential Cell Count:         6441
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:      59496.6359
+  Noncombinational Area:   45572.0863
+  Buf/Inv Area:             5194.9577
+  Total Buffer Area:        3881.5415
+  Total Inverter Area:      1313.4162
+  Macro/Black Box Area:        0.0000
+  Net Area:                29170.5187
+  -----------------------------------
+  Cell Area:              105068.7222
+  Design Area:            134239.2409
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         30654
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: srv-microeletronica3
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                  5.0517
+  Logic Optimization:               15.4773
+  Mapping Optimization:             11.4846
+  -----------------------------------------
+  Overall Compile Time:             37.0693
+  Overall Compile Wall Clock Time:  38.0681
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.0000  TNS: 0.0000  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.0000  TNS: 0.0000  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1

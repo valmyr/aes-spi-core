@@ -1,0 +1,70 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : minisoc_aes_engine
+Version: X-2025.06-SP2
+Date   : Wed Dec 16 18:41:33 2026
+****************************************
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: aes_decrypt/aes_control_decrypt_unit/current_reg[2]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: aes_decrypt/ut_aes_key_exp_mem_reg[1][59]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_aes_decrypt
+                     70000                 saed32rvt_tt1p05v25c
+  minisoc_aes_engine 140000                saed32rvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                               0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  aes_decrypt/aes_control_decrypt_unit/current_reg[2]/CLK (DFFARX1_RVT)
+                                                        0.0000     0.0000 r
+  aes_decrypt/aes_control_decrypt_unit/current_reg[2]/QN (DFFARX1_RVT)
+                                                        0.0991     0.0991 r
+  aes_decrypt/U46/Y (NAND3X0_RVT)                       0.2818     0.3808 f
+  aes_decrypt/U9/Y (INVX1_RVT)                          0.3603     0.7411 r
+  aes_decrypt/U8/Y (NAND2X0_RVT)                        0.2693     1.0104 f
+  aes_decrypt/U194/Y (NBUFFX2_RVT)                      0.4303     1.4408 f
+  aes_decrypt/U196/Y (NAND3X0_RVT)                      0.6442     2.0850 r
+  aes_decrypt/U197/Y (INVX0_RVT)                        0.2006     2.2856 f
+  aes_decrypt/U240/Y (NBUFFX2_RVT)                      0.4651     2.7507 f
+  aes_decrypt/U289/Y (AND3X1_RVT)                       0.6926     3.4433 f
+  aes_decrypt/U1362/Y (NAND3X2_RVT)                     0.2077     3.6510 r
+  aes_decrypt/U1363/Y (INVX0_RVT)                       0.5188     4.1698 f
+  aes_decrypt/U1364/Y (NBUFFX2_RVT)                     0.3700     4.5398 f
+  aes_decrypt/U1365/Y (INVX0_RVT)                       0.7744     5.3142 r
+  aes_decrypt/U1366/Y (INVX0_RVT)                       0.4369     5.7511 f
+  aes_decrypt/U1368/Y (NBUFFX2_RVT)                     0.4618     6.2130 f
+  aes_decrypt/U1373/Y (NBUFFX2_RVT)                     0.6412     6.8542 f
+  aes_decrypt/U1446/Y (AO22X1_RVT)                      0.6040     7.4581 f
+  aes_decrypt/ut_aes_key_exp_mem_reg[1][59]/D (DFFARX1_RVT)
+                                                        0.1026     7.5607 f
+  data arrival time                                                7.5607
+
+  clock clock (rise edge)                               4.0000     4.0000
+  clock network delay (ideal)                           0.0000     4.0000
+  clock uncertainty                                    -0.3000     3.7000
+  aes_decrypt/ut_aes_key_exp_mem_reg[1][59]/CLK (DFFARX1_RVT)
+                                                        0.0000     3.7000 r
+  library setup time                                   -0.0184     3.6816
+  data required time                                               3.6816
+  --------------------------------------------------------------------------
+  data required time                                               3.6816
+  data arrival time                                               -7.5607
+  --------------------------------------------------------------------------
+  slack (VIOLATED)                                                -3.8791
+
+
+1

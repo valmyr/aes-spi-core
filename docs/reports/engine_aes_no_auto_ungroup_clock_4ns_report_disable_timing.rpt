@@ -1,0 +1,23 @@
+ 
+****************************************
+Report : disable_timing
+Design : minisoc_aes_engine
+Version: X-2025.06-SP2
+Date   : Thu Dec 17 17:34:25 2026
+****************************************
+
+
+
+Flags:       c  case-analysis
+             f  false net arc
+             C  Conditional arc
+             l  loop breaking
+             u  user-defined
+             m  modes
+
+
+  Cell or Port        From        To             Sense               Flag
+--------------------------------------------------------------------------------
+
+
+1

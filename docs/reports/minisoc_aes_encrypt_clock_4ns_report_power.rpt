@@ -6,9 +6,9 @@ Warning: Design has unannotated sequential cell outputs. (PWR-415)
 Report : power
         -analysis_effort low
         -verbose
-Design : minisoc_aes_encrypt
+Design : minisoc_aes_decrypt
 Version: X-2025.06-SP2
-Date   : Wed Dec 16 01:13:08 2026
+Date   : Wed Dec 16 01:32:11 2026
 ****************************************
 
 
@@ -22,12 +22,12 @@ Wire Load Model Mode: enclosed
 
 Design        Wire Load Model            Library
 ------------------------------------------------
-minisoc_aes_encrypt    35000             saed32rvt_tt1p05v25c
-sub_bytes_1            16000             saed32rvt_tt1p05v25c
+minisoc_aes_decrypt    70000             saed32rvt_tt1p05v25c
+inv_sub_bytes          8000              saed32rvt_tt1p05v25c
 mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4
                        8000              saed32rvt_tt1p05v25c
 aes_key_exp            8000              saed32rvt_tt1p05v25c
-sub_bytes_0            8000              saed32rvt_tt1p05v25c
+sub_bytes              8000              saed32rvt_tt1p05v25c
 
 
 Global Operating Voltage = 1.05 
@@ -44,12 +44,12 @@ Attributes
 i - Including register clock pin internal power
 
 
-  Cell Internal Power  =   3.2940 mW   (90%)
-  Net Switching Power  = 350.6323 uW   (10%)
+  Cell Internal Power  =   9.8010 mW   (90%)
+  Net Switching Power  =   1.0386 mW   (10%)
                          ---------
-Total Dynamic Power    =   3.6447 mW  (100%)
+Total Dynamic Power    =  10.8396 mW  (100%)
 
-Cell Leakage Power     =   2.9011 mW
+Cell Leakage Power     =   6.2003 mW
 
                  Internal         Switching           Leakage            Total                         Cell
 Power Group      Power            Power               Power              Power   (   %    )  Attrs  Count
@@ -57,11 +57,11 @@ Power Group      Power            Power               Power              Power  
 io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)            0
 memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)            0
 black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)            0
-clock_network  3.1657e+03          257.8315        4.8324e+07        3.4718e+03  (  53.04%)            91
+clock_network  9.6769e+03          876.0379        1.1848e+08        1.0671e+04  (  62.63%)            125
                                                                                              i
-register          28.9268           23.4794        1.7899e+09        1.8423e+03  (  28.14%)            1815
-sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)            0
-combinational     99.4202           69.3216        1.0629e+09        1.2316e+03  (  18.82%)            6245
+register          14.4766           38.6906        4.2600e+09        4.3132e+03  (  25.31%)            4222
+sequential         0.0000            0.0000        9.4846e+05            0.9485  (   0.01%)            1
+combinational    109.5230          123.8273        1.8208e+09        2.0542e+03  (  12.06%)            9652
 ---------------------------------------------------------------------------------------------------------
-Total          3.2940e+03 uW       350.6325 uW     2.9011e+09 pW     6.5458e+03 uW
+Total          9.8009e+03 uW     1.0386e+03 uW     6.2003e+09 pW     1.7040e+04 uW
 1

@@ -20,8 +20,9 @@ saif_map -start
 analyze -format sverilog $SV_FILES
 
 # 3. ELABORAR O DESIGN
-#elaborate minisoc_aes_engine
-elaborate minisoc_aes_encrypt
+elaborate minisoc_aes_engine
+#elaborate minisoc_aes_decrypt
+#elaborate minisoc_aes_encrypt
 
 # ---- synth.tcl (trecho) — adição para gerar o guidance SVF ----
 # ... (target_library, link_library, analyze, elaborate, link,
@@ -36,7 +37,6 @@ set_max_transition 0.25 [current_design]
 set_max_fanout 16 [current_design]
 
 remove_attribute [all_clocks] fix_hold
-
 compile_ultra -timing_high_effort_script
 
 optimize_registers
@@ -45,6 +45,7 @@ read_saif -input "../sim/atividade_chaveamento.saif" -instance_name tb/uut_aes_c
 report_saif -hierarchy -rtl_saif -missing
 
 compile_ultra -incremental -timing_high_effort_script
+
 
 # 4. LINKAR O DESIGN
 # O comando 'link' é necessário para resolver todas as referências

@@ -188,7 +188,7 @@ assign ut_addroundkey_data_in = ut_subbytes_output_data_vec;
 add_round_key ut_addroundkey(
     .clock(clock),
     .nreset(nreset),
-    .ena(ut_addroundkey_ena&& ut_control_unit_round_count_readmem !=10),
+    .ena(ut_addroundkey_ena && ut_control_unit_round_count_readmem !=10),
     .data_in(ut_addroundkey_data_in),
     .key(ut_addroundkey_key),
     .data_out(ut_addroundkey_data_out)
@@ -238,17 +238,18 @@ end
 always_ff@(posedge clock, negedge nreset)begin
     if(!nreset)begin
         ut_aes_key_exp_mem <= '{default:0};
+        ut_addroundkey_key <= '{default:0};
     end else begin
         if((aes_decrypt_valid_i && aes_decrypt_ready_o))begin
             ut_aes_key_exp_mem[0] <= aes_decrypt_key_input;
         end else if (ut_aes_key_exp_rvalid_o && ut_aes_key_exp_rready_i)begin
             ut_aes_key_exp_mem[ut_control_unit_round_count] <= ut_aes_key_exp_key_current;
         end
+        ut_addroundkey_key <= ut_aes_key_exp_mem[ut_control_unit_round_count_readmem];
     end
 end
 
 
-assign  ut_addroundkey_key = ut_aes_key_exp_mem[ut_control_unit_round_count_readmem];
 assign ut_aes_key_exp_iteration_current = ut_control_unit_round_count;
 aes_key_exp ut_aes_key_exp(
    .clock(clock),

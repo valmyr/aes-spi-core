@@ -8,111 +8,108 @@ Report : constraint
         -max_capacitance
         -max_fanout
         -max_transition
-Design : minisoc_aes_encrypt
+Design : minisoc_aes_decrypt
 Version: X-2025.06-SP2
-Date   : Wed Dec 16 01:13:07 2026
+Date   : Wed Dec 16 01:32:10 2026
 ****************************************
 
 
-  Startpoint: ut_subbytes/clock_r_REG925_S32
+  Startpoint: clock_r_REG4168_S1
               (rising edge-triggered flip-flop clocked by clock)
-  Endpoint: ut_subbytes/clock_r_REG132_S25
+  Endpoint: clock_r_REG2771_S8
             (rising edge-triggered flip-flop clocked by clock)
   Path Group: clock
   Path Type: max
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  sub_bytes_1        16000                 saed32rvt_tt1p05v25c
+  minisoc_aes_decrypt
+                     70000                 saed32rvt_tt1p05v25c
 
-  Point                                                 Incr       Path
-  ------------------------------------------------------------------------
-  clock clock (rise edge)                             0.0000     0.0000
-  clock network delay (ideal)                         0.0000     0.0000
-  ut_subbytes/clock_r_REG925_S32/CLK (DFFARX2_RVT)    0.0000     0.0000 r
-  ut_subbytes/clock_r_REG925_S32/Q (DFFARX2_RVT)      0.1314     0.1314 r
-  ut_subbytes/U782/Y (NAND2X0_RVT)                    0.1158     0.2472 f
-  ut_subbytes/U783/Y (INVX0_RVT)                      0.0939     0.3411 r
-  ut_subbytes/U44/Y (INVX0_RVT)                       0.0805     0.4216 f
-  ut_subbytes/U1055/Y (OA22X1_RVT)                    0.0800     0.5016 f
-  ut_subbytes/U1056/Y (AND4X1_RVT)                    0.0607     0.5623 f
-  ut_subbytes/U1057/Y (AND2X1_RVT)                    0.0438     0.6061 f
-  ut_subbytes/U1059/Y (AND2X1_RVT)                    0.0389     0.6450 f
-  ut_subbytes/U1062/Y (NAND4X0_RVT)                   0.0330     0.6779 r
-  ut_subbytes/U1063/Y (AO22X1_RVT)                    0.0510     0.7290 r
-  ut_subbytes/U1064/Y (AO221X1_RVT)                   0.0545     0.7834 r
-  ut_subbytes/U1065/Y (AO221X1_RVT)                   0.0556     0.8391 r
-  ut_subbytes/clock_r_REG132_S25/D (DFFARX1_RVT)      0.0110     0.8500 r
-  data arrival time                                              0.8500
+  Point                                     Incr       Path
+  ------------------------------------------------------------
+  clock clock (rise edge)                 0.0000     0.0000
+  clock network delay (ideal)             0.0000     0.0000
+  clock_r_REG4168_S1/CLK (DFFARX1_RVT)    0.0000     0.0000 r
+  clock_r_REG4168_S1/Q (DFFARX1_RVT)      0.1381     0.1381 f
+  U4273/Y (INVX0_RVT)                     0.3864     0.5245 r
+  U4279/Y (INVX0_RVT)                     0.3150     0.8395 f
+  U5041/Y (INVX0_RVT)                     0.4133     1.2528 r
+  U5042/Y (INVX0_RVT)                     0.4387     1.6915 f
+  U5044/Y (NBUFFX2_RVT)                   0.4613     2.1528 f
+  U3616/Y (INVX0_RVT)                     0.6558     2.8086 r
+  U5106/Y (AO22X1_RVT)                    0.4054     3.2140 r
+  clock_r_REG2771_S8/D (DFFASX1_RVT)      0.1201     3.3341 r
+  data arrival time                                  3.3341
 
-  clock clock (rise edge)                             4.0000     4.0000
-  clock network delay (ideal)                         0.0000     4.0000
-  clock uncertainty                                  -0.0900     3.9100
-  ut_subbytes/clock_r_REG132_S25/CLK (DFFARX1_RVT)    0.0000     3.9100 r
-  library setup time                                 -0.0327     3.8773
-  data required time                                             3.8773
-  ------------------------------------------------------------------------
-  data required time                                             3.8773
-  data arrival time                                             -0.8500
-  ------------------------------------------------------------------------
-  slack (MET)                                                    3.0272
+  clock clock (rise edge)                 4.0000     4.0000
+  clock network delay (ideal)             0.0000     4.0000
+  clock uncertainty                      -0.3000     3.7000
+  clock_r_REG2771_S8/CLK (DFFASX1_RVT)    0.0000     3.7000 r
+  library setup time                     -0.0314     3.6686
+  data required time                                 3.6686
+  ------------------------------------------------------------
+  data required time                                 3.6686
+  data arrival time                                 -3.3341
+  ------------------------------------------------------------
+  slack (MET)                                        0.3345
 
 
-  Startpoint: clock_r_REG441_S36
+  Startpoint: clock_r_REG4102_S2
               (rising edge-triggered flip-flop clocked by clock)
-  Endpoint: aes_encrypt_data_output[0]
+  Endpoint: aes_decrypt_ready_o
             (output port clocked by clock)
   Path Group: clock
   Path Type: min
 
   Des/Clust/Port     Wire Load Model       Library
   ------------------------------------------------
-  minisoc_aes_encrypt
-                     35000                 saed32rvt_tt1p05v25c
+  minisoc_aes_decrypt
+                     70000                 saed32rvt_tt1p05v25c
 
   Point                                     Incr       Path
   ------------------------------------------------------------
   clock clock (rise edge)                 0.0000     0.0000
   clock network delay (ideal)             0.0000     0.0000
-  clock_r_REG441_S36/CLK (DFFARX1_RVT)    0.0000     0.0000 r
-  clock_r_REG441_S36/Q (DFFARX1_RVT)      0.0871     0.0871 f
-  aes_encrypt_data_output[0] (out)        0.0001     0.0872 f
-  data arrival time                                  0.0872
+  clock_r_REG4102_S2/CLK (DFFASX1_RVT)    0.0000     0.0000 r
+  clock_r_REG4102_S2/Q (DFFASX1_RVT)      0.1087     0.1087 r
+  aes_decrypt_ready_o (out)               0.0011     0.1098 r
+  data arrival time                                  0.1098
 
   clock clock (rise edge)                 0.0000     0.0000
   clock network delay (ideal)             0.0000     0.0000
-  clock uncertainty                       0.0400     0.0400
-  output external delay                   0.0000     0.0400
-  data required time                                 0.0400
+  clock uncertainty                       0.0500     0.0500
+  output external delay                   0.0000     0.0500
+  data required time                                 0.0500
   ------------------------------------------------------------
-  data required time                                 0.0400
-  data arrival time                                 -0.0872
+  data required time                                 0.0500
+  data arrival time                                 -0.1098
   ------------------------------------------------------------
-  slack (MET)                                        0.0472
+  slack (MET)                                        0.0598
 
 
-    Net: ut_aes_key_exp/ut_subbytes/n2221
+    Net: n11413
 
     max_transition       0.0574
-  - Transition Time      0.0565
+  - Transition Time      0.0574
   ------------------------------
-    Slack                0.0008  (MET)
+    Slack                0.0000  (VIOLATED: increase significant digits)
 
 
-    Net: n2627
+    Net: ut_aes_key_exp/n1403
 
     max_fanout          16.0000
-  - Fanout              15.8400
+  - Fanout              15.9530
   ------------------------------
-    Slack                0.1600  (MET)
+    Slack                0.0470  (MET)
 
 
-    Net: ut_subbytes/n2925
+    Net: n3623
 
     max_capacitance      8.0000
-  - Capacitance          7.8971
+  - Capacitance          7.9973
   ------------------------------
-    Slack                0.1029  (MET)
+    Slack                0.0027  (MET)
 
 
 1

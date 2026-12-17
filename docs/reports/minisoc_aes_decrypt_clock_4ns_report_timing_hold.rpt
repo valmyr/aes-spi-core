@@ -6,15 +6,15 @@ Report : timing
         -max_paths 1
 Design : minisoc_aes_decrypt
 Version: X-2025.06-SP2
-Date   : Wed Dec 16 00:58:44 2026
+Date   : Wed Dec 16 01:42:14 2026
 ****************************************
 
 Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
 Wire Load Model Mode: enclosed
 
-  Startpoint: clock_r_REG4102_S2
+  Startpoint: clock_r_REG619_S4
               (rising edge-triggered flip-flop clocked by clock)
-  Endpoint: aes_decrypt_ready_o
+  Endpoint: aes_decrypt_data_output[0]
             (output port clocked by clock)
   Path Group: clock
   Path Type: min
@@ -24,25 +24,25 @@ Wire Load Model Mode: enclosed
   minisoc_aes_decrypt
                      70000                 saed32rvt_tt1p05v25c
 
-  Point                                                   Incr       Path
-  --------------------------------------------------------------------------
-  clock clock (rise edge)                               0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  clock_r_REG4102_S2/CLK (DFFASX1_RVT)                  0.0000     0.0000 r
-  clock_r_REG4102_S2/Q (DFFASX1_RVT)                    0.0906     0.0906 r
-  aes_decrypt_ready_o (out)                             0.0011     0.0917 r
-  data arrival time                                                0.0917
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clock (rise edge)                0.0000     0.0000
+  clock network delay (ideal)            0.0000     0.0000
+  clock_r_REG619_S4/CLK (DFFARX1_RVT)    0.0000     0.0000 r
+  clock_r_REG619_S4/Q (DFFARX1_RVT)      0.1048     0.1048 f
+  aes_decrypt_data_output[0] (out)       0.0005     0.1053 f
+  data arrival time                                 0.1053
 
-  clock clock (rise edge)                               0.0000     0.0000
-  clock network delay (ideal)                           0.0000     0.0000
-  clock uncertainty                                     0.0400     0.0400
-  output external delay                                 0.0000     0.0400
-  data required time                                               0.0400
-  --------------------------------------------------------------------------
-  data required time                                               0.0400
-  data arrival time                                               -0.0917
-  --------------------------------------------------------------------------
-  slack (MET)                                                      0.0517
+  clock clock (rise edge)                0.0000     0.0000
+  clock network delay (ideal)            0.0000     0.0000
+  clock uncertainty                      0.0500     0.0500
+  output external delay                  0.0000     0.0500
+  data required time                                0.0500
+  -----------------------------------------------------------
+  data required time                                0.0500
+  data arrival time                                -0.1053
+  -----------------------------------------------------------
+  slack (MET)                                       0.0553
 
 
 1

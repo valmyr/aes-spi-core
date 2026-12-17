@@ -1,0 +1,24 @@
+ 
+****************************************
+Report : cell
+Design : minisoc_aes_engine
+Version: X-2025.06-SP2
+Date   : Wed Dec 16 18:41:35 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    u - contains unmapped logic
+
+Cell                      Reference       Library             Area  Attributes
+--------------------------------------------------------------------------------
+aes_decrypt               minisoc_aes_decrypt             46610.518433
+                                                                    h, n
+aes_encrypt               minisoc_aes_encrypt             26071.362564
+                                                                    h, n
+--------------------------------------------------------------------------------
+Total 2 cells                                             72681.880997
+1

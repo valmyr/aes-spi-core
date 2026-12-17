@@ -3,7 +3,7 @@
 Report : area
 Design : minisoc_aes_decrypt
 Version: X-2025.06-SP2
-Date   : Wed Dec 16 00:58:44 2026
+Date   : Wed Dec 16 01:42:14 2026
 ****************************************
 
 Library(s) Used:
@@ -11,22 +11,22 @@ Library(s) Used:
     saed32rvt_tt1p05v25c (File: /home/valmir.silva/aes-spi-core/lib/saed32rvt_tt1p05v25c.db)
 
 Number of ports:                         1839
-Number of nets:                         15274
-Number of cells:                        14004
-Number of combinational cells:           9777
-Number of sequential cells:              4223
+Number of nets:                         14292
+Number of cells:                        13040
+Number of combinational cells:           9697
+Number of sequential cells:              3339
 Number of macros/black boxes:               0
-Number of buf/inv:                       1077
-Number of references:                      36
+Number of buf/inv:                        994
+Number of references:                      35
 
-Combinational area:              23366.253625
-Buf/Inv area:                     1891.593825
-Noncombinational area:           29973.743896
+Combinational area:              23349.988424
+Buf/Inv area:                     1869.737455
+Noncombinational area:           23683.679787
 Macro/Black Box area:                0.000000
-Net Interconnect area:           20963.524840
+Net Interconnect area:           19210.645685
 
-Total cell area:                 53339.997521
-Total area:                      74303.522361
+Total cell area:                 47033.668210
+Total area:                      66244.313895
 
 Area of detected synthetic parts
 --------------------------------

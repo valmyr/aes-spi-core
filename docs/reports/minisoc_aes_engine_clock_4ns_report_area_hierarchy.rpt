@@ -1,0 +1,53 @@
+ 
+****************************************
+Report : area
+Design : minisoc_aes_engine
+Version: X-2025.06-SP2
+Date   : Wed Dec 16 18:41:33 2026
+****************************************
+
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /home/valmir.silva/aes-spi-core/lib/saed32rvt_tt1p05v25c.db)
+
+Number of ports:                         4456
+Number of nets:                         24647
+Number of cells:                        21412
+Number of combinational cells:          16641
+Number of sequential cells:              4761
+Number of macros/black boxes:               0
+Number of buf/inv:                       1919
+Number of references:                       2
+
+Combinational area:              38957.479869
+Buf/Inv area:                     3091.407698
+Noncombinational area:           33724.401128
+Macro/Black Box area:                0.000000
+Net Interconnect area:           25518.835860
+
+Total cell area:                 72681.880997
+Total area:                      98200.716858
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ------------------------------ 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-   Black-
+                                  Total       Total    national    national    boxes   Design
+--------------------------------  ----------  -------  ----------  ----------  ------  -----------------------------------------------------------
+minisoc_aes_engine                72681.8810    100.0      0.0000      0.0000  0.0000  minisoc_aes_engine
+aes_decrypt                       46610.5184     64.1  10963.0098  15567.8451  0.0000  minisoc_aes_decrypt
+aes_decrypt/ut_aes_key_exp         6555.6445      9.0   1024.9628   1188.3774  0.0000  aes_key_exp_0
+aes_decrypt/ut_aes_key_exp/ut_subbytes  4342.3044     6.0  3827.9169   514.3875 0.0000 sub_bytes_0
+aes_decrypt/ut_mixcolumns_inv      7205.4907      9.9   3505.1540   3700.3367  0.0000  mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_0
+aes_decrypt/ut_subbytes_inv        6318.5282      8.7   4489.7079   1828.8203  0.0000  inv_sub_bytes
+aes_encrypt                       26071.3626     35.9   3916.3591   5514.9249  0.0000  minisoc_aes_encrypt
+aes_encrypt/ut_aes_key_exp         6549.5451      9.0   1021.6589   1188.3774  0.0000  aes_key_exp_1
+aes_encrypt/ut_aes_key_exp/ut_subbytes  4339.5088     6.0  3825.1214   514.3875 0.0000 sub_bytes_1
+aes_encrypt/ut_mixcolumns          3630.9554      5.0   1752.3229   1878.6325  0.0000  mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_1
+aes_encrypt/ut_subbytes            6459.5781      8.9   4631.2661   1828.3120  0.0000  sub_bytes_2
+--------------------------------  ----------  -------  ----------  ----------  ------  -----------------------------------------------------------
+Total                                                  38957.4799  33724.4011  0.0000
+
+1

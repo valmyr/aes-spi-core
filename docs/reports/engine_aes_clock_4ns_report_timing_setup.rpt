@@ -1,0 +1,69 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : minisoc_aes_engine
+Version: X-2025.06-SP2
+Date   : Thu Dec 17 11:28:37 2026
+****************************************
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: aes_encrypt/ut_aes_control_unit/round_count_reg[3]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: aes_encrypt/ut_aes_key_exp_key_current_reg[32]
+            (rising edge-triggered flip-flop clocked by clock)
+  Path Group: clock
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_aes_control_encrypt_unit
+                     ForQA                 saed32rvt_tt1p05v25c
+  minisoc_aes_encrypt
+                     70000                 saed32rvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                               0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  aes_encrypt/ut_aes_control_unit/round_count_reg[3]/CLK (DFFARX1_RVT)
+                                                        0.0000     0.0000 r
+  aes_encrypt/ut_aes_control_unit/round_count_reg[3]/Q (DFFARX1_RVT)
+                                                        0.1384     0.1384 r
+  aes_encrypt/ut_aes_control_unit/round_count[3] (minisoc_aes_control_encrypt_unit)
+                                                        0.0000     0.1384 r
+  aes_encrypt/U710/Y (NOR4X0_RVT)                       0.3905     0.5289 f
+  aes_encrypt/U167/Y (NBUFFX2_RVT)                      0.3488     0.8777 f
+  aes_encrypt/U140/Y (NBUFFX2_RVT)                      0.3433     1.2211 f
+  aes_encrypt/U705/Y (NOR2X0_RVT)                       0.4353     1.6564 r
+  aes_encrypt/U83/Y (NBUFFX2_RVT)                       0.1484     1.8047 r
+  aes_encrypt/U82/Y (NBUFFX2_RVT)                       0.1333     1.9380 r
+  aes_encrypt/U63/Y (NBUFFX2_RVT)                       0.1706     2.1085 r
+  aes_encrypt/U704/Y (AND2X1_RVT)                       0.2459     2.3544 r
+  aes_encrypt/U38/Y (NBUFFX2_RVT)                       0.1514     2.5058 r
+  aes_encrypt/U24/Y (NBUFFX2_RVT)                       0.1637     2.6695 r
+  aes_encrypt/U16/Y (NBUFFX2_RVT)                       0.1729     2.8424 r
+  aes_encrypt/U513/Y (AO222X1_RVT)                      0.3209     3.1633 r
+  aes_encrypt/ut_aes_key_exp_key_current_reg[32]/D (DFFARX1_RVT)
+                                                        0.1034     3.2667 r
+  data arrival time                                                3.2667
+
+  clock clock (rise edge)                               4.0000     4.0000
+  clock network delay (ideal)                           0.0000     4.0000
+  clock uncertainty                                    -0.3000     3.7000
+  aes_encrypt/ut_aes_key_exp_key_current_reg[32]/CLK (DFFARX1_RVT)
+                                                        0.0000     3.7000 r
+  library setup time                                   -0.0317     3.6683
+  data required time                                               3.6683
+  --------------------------------------------------------------------------
+  data required time                                               3.6683
+  data arrival time                                               -3.2667
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.4016
+
+
+1

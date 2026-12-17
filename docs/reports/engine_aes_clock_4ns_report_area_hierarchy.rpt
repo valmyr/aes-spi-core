@@ -1,0 +1,309 @@
+ 
+****************************************
+Report : area
+Design : minisoc_aes_engine
+Version: X-2025.06-SP2
+Date   : Thu Dec 17 11:28:38 2026
+****************************************
+
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /home/valmir.silva/aes-spi-core/lib/saed32rvt_tt1p05v25c.db)
+
+Number of ports:                        14191
+Number of nets:                         43337
+Number of cells:                        29166
+Number of combinational cells:          22455
+Number of sequential cells:              6441
+Number of macros/black boxes:               0
+Number of buf/inv:                       2725
+Number of references:                       2
+
+Combinational area:              59496.635889
+Buf/Inv area:                     5194.957695
+Noncombinational area:           45572.086348
+Macro/Black Box area:                0.000000
+Net Interconnect area:           29170.518671
+
+Total cell area:                105068.722236
+Total area:                     134239.240907
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area             Local cell area
+                                  --------------------  ------------------------------ 
+Hierarchical cell                 Absolute     Percent  Combi-      Noncombi-   Black-
+                                  Total        Total    national    national    boxes   Design
+--------------------------------  -----------  -------  ----------  ----------  ------  -----------------------------------------------------------
+minisoc_aes_engine                105068.7222    100.0      0.0000      0.0000  0.0000  minisoc_aes_engine
+aes_decrypt                        61330.7934     58.4   9701.1851  12751.9296  0.0000  minisoc_aes_decrypt
+aes_decrypt/aes_control_decrypt_unit    209.9229     0.2   126.5637    83.3592  0.0000  minisoc_aes_control_decrypt_unit
+aes_decrypt/matrix2vec_flatten0        0.0000      0.0      0.0000      0.0000  0.0000  matrix2vec_MATRIX_LEN4_5
+aes_decrypt/ut_addroundkey          1978.2569      1.9   1067.4048    910.8521  0.0000  add_round_key_1
+aes_decrypt/ut_addroundkey0         1978.2569      1.9   1067.4048    910.8521  0.0000  add_round_key_2
+aes_decrypt/ut_aes_key_exp          8619.5480      8.2   1314.9411   1245.3056  0.0000  aes_key_exp_1
+aes_decrypt/ut_aes_key_exp/add_64     25.4144      0.0     25.4144      0.0000  0.0000  aes_key_exp_1_DW01_inc_0_DW01_inc_4
+aes_decrypt/ut_aes_key_exp/matrix2vec_flatten1      0.0000     0.0     0.0000     0.0000 0.0000 matrix2vec_MATRIX_LEN4_1
+aes_decrypt/ut_aes_key_exp/ut_subbytes   6033.8869     5.7  4180.6688  1827.8037 0.0000 sub_bytes_1
+aes_decrypt/ut_aes_key_exp/ut_subbytes/add_89     25.4144     0.0    25.4144     0.0000 0.0000 sub_bytes_1_DW01_inc_0_DW01_inc_6
+aes_decrypt/ut_aes_key_exp/vex2matrix_unflatten      0.0000     0.0     0.0000     0.0000 0.0000 vec2matrix_MATRIX_LEN4_1
+aes_decrypt/ut_mixcolumns_inv      18649.8492     17.8    735.4927    967.7804  0.0000  mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_1
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut   4236.8346     4.0  1490.0463     0.0000 0.0000 gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_4
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_112
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_111
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_110
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_109
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_108
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_107
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_106
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_105
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_104
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_103
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_102
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_101
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_100
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_99
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_98
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_97
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_96
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_95
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_94
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_93
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_92
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_91
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_90
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_89
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_88
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_87
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_86
+aes_decrypt/ut_mixcolumns_inv/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_85
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut   4238.1054     4.0  1491.3170     0.0000 0.0000 gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_3
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_84
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_83
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_82
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_81
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_80
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_79
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_78
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_77
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_76
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_75
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_74
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_73
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_72
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_71
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_70
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_69
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_68
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_67
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_66
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_65
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_64
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_63
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_62
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_61
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_60
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_59
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_58
+aes_decrypt/ut_mixcolumns_inv/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_57
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut   4236.8346     4.0  1490.0463     0.0000 0.0000 gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_2
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_56
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_55
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_54
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_53
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_52
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_51
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_50
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_49
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_48
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_47
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_46
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_45
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_44
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_43
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_42
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_41
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_40
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_39
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_38
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_37
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_36
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_35
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_34
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_33
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_32
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_31
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_30
+aes_decrypt/ut_mixcolumns_inv/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_29
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut   4234.8015     4.0  1488.0131     0.0000 0.0000 gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_1
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_28
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_27
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_26
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_25
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_24
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_23
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_22
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_21
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_20
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_19
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_18
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_17
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_16
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_15
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_14
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_13
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_12
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_11
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_10
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_9
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_8
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_7
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_6
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_5
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_4
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_3
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_2
+aes_decrypt/ut_mixcolumns_inv/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_1
+aes_decrypt/ut_mixcolumns_inv/matrix2vec_debug      0.0000     0.0     0.0000     0.0000 0.0000 matrix2vec_MATRIX_LEN4_2
+aes_decrypt/ut_shiftrows_inv        1425.2396      1.4    514.3875    910.8521  0.0000  inv_shift_rows_MATRIX_LEN4
+aes_decrypt/ut_subbytes_inv         6016.6051      5.7   4163.3870   1827.8037  0.0000  inv_sub_bytes
+aes_decrypt/ut_subbytes_inv/add_63     25.4144     0.0     25.4144      0.0000  0.0000  inv_sub_bytes_DW01_inc_0_DW01_inc_7
+aes_decrypt/vex2matrix_unflatten       0.0000      0.0      0.0000      0.0000  0.0000  vec2matrix_MATRIX_LEN4_3
+aes_decrypt/vex2matrix_unflatten00      0.0000     0.0      0.0000      0.0000  0.0000  vec2matrix_MATRIX_LEN4_4
+aes_encrypt                        43737.9288     41.6   3250.5019   3643.4084  0.0000  minisoc_aes_encrypt
+aes_encrypt/matrix2vec_flatten0        0.0000      0.0      0.0000      0.0000  0.0000  matrix2vec_MATRIX_LEN4_0
+aes_encrypt/ut_addroundkey          1978.2569      1.9   1067.4048    910.8521  0.0000  add_round_key_0
+aes_encrypt/ut_aes_control_unit      137.2378      0.1     87.4255     49.8122  0.0000  minisoc_aes_control_encrypt_unit
+aes_encrypt/ut_aes_key_exp          8619.5480      8.2   1314.9411   1245.3056  0.0000  aes_key_exp_0
+aes_encrypt/ut_aes_key_exp/add_64     25.4144      0.0     25.4144      0.0000  0.0000  aes_key_exp_0_DW01_inc_0_DW01_inc_8
+aes_encrypt/ut_aes_key_exp/matrix2vec_flatten1      0.0000     0.0     0.0000     0.0000 0.0000 matrix2vec_MATRIX_LEN4_3
+aes_encrypt/ut_aes_key_exp/ut_subbytes   6033.8869     5.7  4180.6688  1827.8037 0.0000 sub_bytes_2
+aes_encrypt/ut_aes_key_exp/ut_subbytes/add_89     25.4144     0.0    25.4144     0.0000 0.0000 sub_bytes_2_DW01_inc_0_DW01_inc_10
+aes_encrypt/ut_aes_key_exp/vex2matrix_unflatten      0.0000     0.0     0.0000     0.0000 0.0000 vec2matrix_MATRIX_LEN4_2
+aes_encrypt/ut_mixcolumns          18649.8492     17.8    735.4927    967.7804  0.0000  mix_columns_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_0
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut   4236.8346     4.0  1490.0463     0.0000 0.0000 gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_0
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_0
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_223
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_222
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_221
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_220
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_219
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[0].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_218
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_217
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_216
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_215
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_214
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_213
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_212
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[1].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_211
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_210
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_209
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_208
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_207
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_206
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_205
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[2].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_204
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_203
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_202
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_201
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_200
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_199
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_198
+aes_encrypt/ut_mixcolumns/genblk1[0].gf_256_ut/g_lane[3].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_197
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut   4236.8346     4.0  1490.0463     0.0000 0.0000 gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_7
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_196
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_195
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_194
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_193
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_192
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_191
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[0].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_190
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_189
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_188
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_187
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_186
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_185
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_184
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[1].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_183
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_182
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_181
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_180
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_179
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_178
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_177
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[2].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_176
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_175
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_174
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_173
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_172
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_171
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_170
+aes_encrypt/ut_mixcolumns/genblk1[1].gf_256_ut/g_lane[3].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_169
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut   4238.1054     4.0  1491.3170     0.0000 0.0000 gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_6
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_168
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_167
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_166
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_165
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_164
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_163
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[0].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_162
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_161
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_160
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_159
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_158
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_157
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_156
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[1].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_155
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_154
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_153
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_152
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_151
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_150
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_149
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[2].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_148
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_147
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_146
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_145
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_144
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_143
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_142
+aes_encrypt/ut_mixcolumns/genblk1[2].gf_256_ut/g_lane[3].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_141
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut   4234.8015     4.0  1488.0131     0.0000 0.0000 gf_256_STAGES_XTIMES_SERIAL8_STAGES_XTIMES_PARALLEL4_5
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_140
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_139
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_138
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_137
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_136
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_135
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[0].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_134
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_133
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_132
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_131
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_130
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_129
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_128
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[1].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_127
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_126
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_125
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_124
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_123
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_122
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_121
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[2].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_120
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[1].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_119
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[2].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_118
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[3].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_117
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[4].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_116
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[5].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_115
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[6].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_114
+aes_encrypt/ut_mixcolumns/genblk1[3].gf_256_ut/g_lane[3].g_xtimes[7].ut_xtimes     98.0996     0.1    41.1713    56.9283 0.0000 xtimes_113
+aes_encrypt/ut_mixcolumns/matrix2vec_debug      0.0000     0.0     0.0000     0.0000 0.0000 matrix2vec_MATRIX_LEN4_4
+aes_encrypt/ut_shiftrows            1425.2396      1.4    514.3875    910.8521  0.0000  shift_rows_MATRIX_LEN4
+aes_encrypt/ut_subbytes             6033.8869      5.7   4180.6688   1827.8037  0.0000  sub_bytes_0
+aes_encrypt/ut_subbytes/add_89        25.4144      0.0     25.4144      0.0000  0.0000  sub_bytes_0_DW01_inc_0_DW01_inc_11
+aes_encrypt/vex2matrix_unflatten       0.0000      0.0      0.0000      0.0000  0.0000  vec2matrix_MATRIX_LEN4_0
+--------------------------------  -----------  -------  ----------  ----------  ------  -----------------------------------------------------------
+Total                                                   59496.6359  45572.0863  0.0000
+
+1

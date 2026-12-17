@@ -13,11 +13,11 @@ FEATURE ?= minisoc_aes_engine
 
 TB_FILES ?= list_file_tb.lst
 #Passo 0: Criar diretório de simulação
-init:
+init:clean
 	mkdir -p $(SIM_DIR)
 
 #Passo 1: Verificação de Sintaxe
-rtl_list:
+rtl_list:clean
 	cd $(SIM_DIR)				&& \
 	cat ../list_file_dut.lst 		\
 
@@ -32,7 +32,7 @@ syntax_rtl_simulation:init
 		 -f ../$(TB_FILES)		
 
 
-syntax_gate_level_simulation:
+syntax_gate_level_simulation:init
 	cd $(SIM_DIR)				&& \
 		 vlogan -full64 		\
 		 -sverilog			    \
@@ -41,7 +41,7 @@ syntax_gate_level_simulation:
 		 -timescale=1us/1ns		\
 		../syn/impl.v 			\
 		../lib/saed32nm.v		\
-		../tb/tb_decrypt.sv				\
+		../tb/tb_aes_engine.sv			\
 
 #		 ../$(RTL_FILES_IMPL)   \
 #		 ../$(LIB_FILES)	    \
@@ -77,7 +77,7 @@ compile_gate_level_simulation:syntax_gate_level_simulation
 compile_gate_level_simulation_sdf:syntax_gate_level_simulation
 	cd $(SIM_DIR) 				  &&\
 	vcs -full64 					\
-	-sdf typ:tb.uut_aes_core:"../syn/delay_gates.sdf" \
+	-sdf typ:tb.engine_aes_ut:"../syn/delay_gates.sdf" \
 		-debug_access+all 			\
 		-kdb $(TOP)	
 
@@ -120,13 +120,7 @@ formality:synthesis
 #Limpeza
 clean:
 	cd $(SIM_DIR) &&\
-	rm -rf * ../reports/*	      	\ 
-			 ../synth/impl.v*  	\
-			 ../synth/synth*	\
-			 ../work/*				\
-			 ./default.svf			\
-			 ./filenames.log		
-			 *
+	rm -rf * ../sim
 #Passo Extra: Ajuda
 help:
 	@echo "======================================================================"

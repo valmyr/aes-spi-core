@@ -3,18 +3,18 @@
 Report : qor
 Design : minisoc_aes_decrypt
 Version: X-2025.06-SP2
-Date   : Wed Dec 16 00:58:44 2026
+Date   : Wed Dec 16 01:42:14 2026
 ****************************************
 
 
   Timing Path Group 'clock'
   -----------------------------------
   Levels of Logic:             7.0000
-  Critical Path Length:        3.3164
-  Critical Path Slack:         0.5587
+  Critical Path Length:        4.1320
+  Critical Path Slack:        -0.4620
   Critical Path Clk Period:    4.0000
-  Total Negative Slack:        0.0000
-  No. of Violating Paths:      0.0000
+  Total Negative Slack:      -64.3406
+  No. of Violating Paths:    209.0000
   Worst Hold Violation:        0.0000
   Total Hold Violation:        0.0000
   No. of Hold Violations:      0.0000
@@ -25,34 +25,34 @@ Date   : Wed Dec 16 00:58:44 2026
   -----------------------------------
   Hierarchical Cell Count:          4
   Hierarchical Port Count:       1449
-  Leaf Cell Count:              14000
-  Buf/Inv Cell Count:            1077
-  Buf Cell Count:                 385
-  Inv Cell Count:                 692
-  CT Buf/Inv Cell Count:          125
-  Combinational Cell Count:      9777
-  Sequential Cell Count:         4223
+  Leaf Cell Count:              13036
+  Buf/Inv Cell Count:             994
+  Buf Cell Count:                 393
+  Inv Cell Count:                 601
+  CT Buf/Inv Cell Count:           99
+  Combinational Cell Count:      9697
+  Sequential Cell Count:         3339
   Macro Count:                      0
   -----------------------------------
 
 
   Area
   -----------------------------------
-  Combinational Area:      23366.2536
-  Noncombinational Area:   29973.7439
-  Buf/Inv Area:             1891.5938
-  Total Buffer Area:         942.8743
-  Total Inverter Area:       948.7196
+  Combinational Area:      23349.9884
+  Noncombinational Area:   23683.6798
+  Buf/Inv Area:             1869.7375
+  Total Buffer Area:        1062.3220
+  Total Inverter Area:       807.4155
   Macro/Black Box Area:        0.0000
-  Net Area:                20963.5248
+  Net Area:                19210.6457
   -----------------------------------
-  Cell Area:               53339.9975
-  Design Area:             74303.5224
+  Cell Area:               47033.6682
+  Design Area:             66244.3139
 
 
   Design Rules
   -----------------------------------
-  Total Number of Nets:         14646
+  Total Number of Nets:         13664
   Nets With Violations:             0
   Max Trans Violations:             0
   Max Cap Violations:               0
@@ -63,16 +63,16 @@ Date   : Wed Dec 16 00:58:44 2026
 
   Compile CPU Statistics
   -----------------------------------------
-  Resource Sharing:                  0.0047
-  Logic Optimization:                0.1531
-  Mapping Optimization:              1.4987
+  Resource Sharing:                  0.0058
+  Logic Optimization:                0.1846
+  Mapping Optimization:              1.9880
   -----------------------------------------
-  Overall Compile Time:              9.7604
-  Overall Compile Wall Clock Time:  10.1049
+  Overall Compile Time:              9.5520
+  Overall Compile Wall Clock Time:   9.9344
 
   --------------------------------------------------------------------
 
-  Design  WNS: 0.0000  TNS: 0.0000  Number of Violating Paths: 0
+  Design  WNS: 0.4620  TNS: 64.3406  Number of Violating Paths: 209
 
 
   Design (Hold)  WNS: 0.0000  TNS: 0.0000  Number of Violating Paths: 0

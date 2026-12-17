@@ -172,9 +172,7 @@ always_ff@(posedge clock, negedge nreset)begin
             $toggle_report("../sim/atividade_chaveamento.saif", 1.0e-9, "tb.uut_aes_core");
             $fsdbDumpoff;
             $finish;
-
-        end;
-
+        end
         if (tb_aes_core_ready_o && tb_aes_core_rready_i && current === REQ_WAIT) begin
             if (expected_ciphertext == tb_aes_core_data_output) begin
                 $display("\[\033[32mPASS\033[0m] (%%)p=%3d/%0d | out=%h | exp=%h", cnt+1, MAX_VECTOR-1, tb_aes_core_data_output, expected_ciphertext);

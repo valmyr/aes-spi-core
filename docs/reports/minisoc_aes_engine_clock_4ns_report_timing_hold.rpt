@@ -1,0 +1,53 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 1
+Design : minisoc_aes_engine
+Version: X-2025.06-SP2
+Date   : Wed Dec 16 18:41:33 2026
+****************************************
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: aes_decrypt/aes_decrypt_data_output_reg[0]
+              (rising edge-triggered flip-flop clocked by clock)
+  Endpoint: aes_engine_decrypt_data_output[0]
+            (output port clocked by clock)
+  Path Group: clock
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_aes_decrypt
+                     70000                 saed32rvt_tt1p05v25c
+  minisoc_aes_engine 140000                saed32rvt_tt1p05v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clock (rise edge)                               0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  aes_decrypt/aes_decrypt_data_output_reg[0]/CLK (DFFARX1_RVT)
+                                                        0.0000     0.0000 r
+  aes_decrypt/aes_decrypt_data_output_reg[0]/Q (DFFARX1_RVT)
+                                                        0.1074     0.1074 f
+  aes_decrypt/aes_decrypt_data_output[0] (minisoc_aes_decrypt)
+                                                        0.0000     0.1074 f
+  aes_engine_decrypt_data_output[0] (out)               0.0008     0.1082 f
+  data arrival time                                                0.1082
+
+  clock clock (rise edge)                               0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  clock uncertainty                                     0.0500     0.0500
+  output external delay                                 0.0000     0.0500
+  data required time                                               0.0500
+  --------------------------------------------------------------------------
+  data required time                                               0.0500
+  data arrival time                                               -0.1082
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.0582
+
+
+1

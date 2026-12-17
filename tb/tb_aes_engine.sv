@@ -1,9 +1,11 @@
+
 module tb;
 logic clock,nreset;
 logic [127:0] data;
 logic [127:0] key;
 logic [127:0]expected_ciphertext;
-
+logic debug;
+assign debug =1;
 typedef enum logic [5:0] {
     ACK_START_ENCRYPT,
     START_ENCRYPT,
@@ -17,6 +19,8 @@ typedef enum logic [5:0] {
 state_t next, current;
 logic array_finish;
 localparam MAX_VECTOR = 1024*100;
+localparam WIDTH_VEC = 256;
+localparam BYTES = 32;
 logic [127:0] tb_aes_core_data_input[MAX_VECTOR-1:0];
 logic [127:0] tb_aes_core_key_input[MAX_VECTOR-1:0];
 logic [127:0] tb_aes_core_data_output;
@@ -63,7 +67,7 @@ assign #2ns dut_decrypt_rready_i =tb_aes_engine_decrypt_rready_i;
 assign #2ns tb_aes_engine_encrypt_key_input  = key;
 assign #2ns tb_aes_engine_decrypt_key_input  = key;
 assign #2ns tb_aes_engine_encrypt_data_input = data;
-assign  tb_aes_engine_decrypt_data_input =  tb_aes_engine_encrypt_data_output;
+assign #2ns  tb_aes_engine_decrypt_data_input =  tb_aes_engine_encrypt_data_output;
 minisoc_aes_engine engine_aes_ut(
     .clock(clock),
     .nreset(nreset),
@@ -88,14 +92,18 @@ minisoc_aes_engine engine_aes_ut(
 
 
 
-logic [127*2:0] test_vectors [0:MAX_VECTOR-1];
-
+logic [255:0] test_vectors [0:MAX_VECTOR-1];
 logic [127:0] tb_aes_engine_encrypt_data_input_reg;
 int i = 0;
 initial begin
-    for( i = 0; i < MAX_VECTOR; i++)begin
-        #1 test_vectors[i] = {$urandom($time), $urandom($time), $urandom($time), $urandom($time),$urandom($time), $urandom($time), $urandom($time), $urandom($time)};
+    for(int i = 0; i < MAX_VECTOR; i++)begin
+        for(int j = 0; j < WIDTH_VEC/BYTES; j++)begin
+            test_vectors[i][BYTES*j+:BYTES] = $urandom();
+        end
+        if(debug)
+            $display("%x", test_vectors[i]);
     end 
+    //$readmemh("../tb/aes_vectores_engine.mem", test_vectors);\[\033[32mPASS\033[0m]
     clock = 0;
     nreset = 1;
     $set_toggle_region(tb.engine_aes_ut);
@@ -105,11 +113,11 @@ initial begin
      $fsdbDumpMDA();
      $fsdbDumpvars(0, tb);         // 0 = all levels of hierarchy
     $toggle_start();
-    #4
+    #2ns
     @(negedge clock) nreset = 0;
     @(negedge clock) nreset = 1;
     $display("Executando tb");
-    $display("\033[31mLoaded %0d vectors\033[0m", MAX_VECTOR);
+    $display("\[\033[32mLoaded %0d vectors\033[0m]", MAX_VECTOR);
 
 	if(cnt == MAX_VECTOR-1) begin 
         $display("finalizando tb");
@@ -129,7 +137,7 @@ logic tb_aes_core_rready_i_reg;
 
 
 
-always #4ns clock = ~clock;
+always #2ns clock = ~clock;
 
 assign {data, key} = test_vectors[cnt];
 //assign data = test_vectors[cnt];

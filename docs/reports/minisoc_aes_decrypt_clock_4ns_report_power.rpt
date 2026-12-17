@@ -8,7 +8,7 @@ Report : power
         -verbose
 Design : minisoc_aes_decrypt
 Version: X-2025.06-SP2
-Date   : Wed Dec 16 00:58:45 2026
+Date   : Wed Dec 16 01:42:15 2026
 ****************************************
 
 
@@ -44,12 +44,12 @@ Attributes
 i - Including register clock pin internal power
 
 
-  Cell Internal Power  =   8.1900 mW   (89%)
-  Net Switching Power  =   1.0386 mW   (11%)
+  Cell Internal Power  =   7.0518 mW   (90%)
+  Net Switching Power  = 777.1879 uW   (10%)
                          ---------
-Total Dynamic Power    =   9.2285 mW  (100%)
+Total Dynamic Power    =   7.8290 mW  (100%)
 
-Cell Leakage Power     =   6.2003 mW
+Cell Leakage Power     =   5.0194 mW
 
                  Internal         Switching           Leakage            Total                         Cell
 Power Group      Power            Power               Power              Power   (   %    )  Attrs  Count
@@ -57,11 +57,11 @@ Power Group      Power            Power               Power              Power  
 io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)            0
 memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)            0
 black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)            0
-clock_network  8.0520e+03          876.0378        1.1848e+08        9.0465e+03  (  58.64%)            125
+clock_network  6.9730e+03          691.7314        9.1437e+07        7.7562e+03  (  60.37%)            99
                                                                                              i
-register          28.0879           38.6906        4.2600e+09        4.3268e+03  (  28.04%)            4222
-sequential         0.0000            0.0000        9.4846e+05            0.9485  (   0.01%)            1
-combinational    109.5192          123.8273        1.8208e+09        2.0542e+03  (  13.31%)            9652
+register          20.7290           14.9743        3.1416e+09        3.1773e+03  (  24.73%)            3339
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)            0
+combinational     58.0898           70.4817        1.7863e+09        1.9149e+03  (  14.90%)            9598
 ---------------------------------------------------------------------------------------------------------
-Total          8.1896e+03 uW     1.0386e+03 uW     6.2003e+09 pW     1.5428e+04 uW
+Total          7.0519e+03 uW       777.1874 uW     5.0194e+09 pW     1.2848e+04 uW
 1
