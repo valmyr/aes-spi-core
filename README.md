@@ -28,3 +28,4 @@
 <p align="center">
 <img title="Simulação Gate Level" alt="Alt text" src="images/gate_level_simu.png" width="100%" height="100%">
 </p>
+
