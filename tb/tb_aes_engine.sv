@@ -248,9 +248,9 @@ always_ff@(posedge clock, negedge nreset)begin
             
         if (current == CHECK_ENCRYT_AND_DECRYT) begin
             if (tb_aes_engine_encrypt_data_input_reg == tb_aes_engine_decrypt_data_output) begin
-                $display("\[\033[32mPASS\033[0m] (%%)p=%3d/%0d | exp=%h | out=%h    | [\033[31mFAILED_CASE\033[0m=%d]", cnt+1, MAX_VECTOR-1, tb_aes_engine_encrypt_data_input_reg, tb_aes_engine_decrypt_data_output,faild);
+                $display("[%0tns] \[\033[32mPASS\033[0m] (%%)p=%3d/%0d | exp=%h | out=%h    | [\033[31mFAILED_CASE\033[0m=%d]",$time, cnt+1, MAX_VECTOR-1, tb_aes_engine_encrypt_data_input_reg, tb_aes_engine_decrypt_data_output,faild);
             end else begin
-                $display("[\033[31mFAIL\033[0m] (%%)p=%3d/%0d | exp=%h | out=%h  | [\033[31mFAILED_CASE\033[0m=%d]", cnt+1, MAX_VECTOR-1, tb_aes_engine_encrypt_data_input_reg, tb_aes_engine_decrypt_data_output,faild);
+                $display("[%0tns] [\033[31mFAIL\033[0m] (%%)p=%3d/%0d | exp=%h | out=%h  | [\033[31mFAILED_CASE\033[0m=%d]",$time, cnt+1, MAX_VECTOR-1, tb_aes_engine_encrypt_data_input_reg, tb_aes_engine_decrypt_data_output,faild);
                 faild <=faild+1;
             end
             cnt <= cnt+1;
